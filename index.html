@@ -325,7 +325,8 @@ function recv(m){
   legal();draw();
 }
 async function startOn(c,host){
-  if(!R)return;
+  hide("net",false);$("net").textContent="Connexion…";
+  if(!await ensureR()){$("net").textContent="Module en ligne introuvable. Vérifiez votre connexion Internet ou ajoutez peerjs.min.js à côté de index.html.";return}
   if(rm){await rm.leave();rm=null}
   code=c;mode="on";me=host?1:-1;g=host?rid():null;
   document.querySelectorAll(".seg").forEach(x=>x.classList.add("hid"));
@@ -334,7 +335,7 @@ async function startOn(c,host){
   let r2;
   try{r2=await R.join("dames-"+c)}catch(e){
     if(host&&e&&e.type=="unavailable-id")return startOn(rid().slice(0,5),true);
-    $("net").textContent="Connexion impossible.";return;
+    $("net").textContent="Connexion impossible"+(e&&e.type?" ("+e.type+")":"")+". Vérifiez Internet et réessayez.";return;
   }
   rm=r2;
   r2.on("state",recv);
@@ -356,12 +357,8 @@ function toIa(){
 }
 $("on").onclick=()=>{
   hide("pn",!$("pn").classList.contains("hid"));
-  if(!R){
-    hide("net",false);
-    $("net").textContent="Le module de jeu en ligne n’est pas chargé. Vérifiez que peerjs.min.js est présent et que vous êtes connecté à Internet, puis rechargez la page.";
-  }else if($("pn").classList.contains("hid")){
-    hide("net",true);
-  }
+  ensureR();
+  if($("pn").classList.contains("hid")&&mode!="on")hide("net",true);
 };
 $("cr").onclick=()=>startOn(rid().slice(0,5),true);
 $("jn").onclick=()=>{const c=$("cd").value.trim().toLowerCase().replace(/[^a-z0-9]/g,"");if(c.length>=3)startOn(c,false)};
@@ -369,7 +366,7 @@ $("ia").onclick=toIa;
 init();
 function mkRoom(id,host){
   return new Promise((res,rej)=>{
-    const peer=host?new Peer(id):new Peer();
+    const peer=host?new Peer(id,CFG):new Peer(undefined,CFG);
     let conn=null,pcb=()=>{},h={},done=false;
     const room={
       on:(t,f)=>{h[t]=f},
@@ -394,7 +391,7 @@ function mkRoom(id,host){
       if(!done){done=true;rej(e)}
       else if(!host&&e.type=="peer-unavailable")setTimeout(link,2000);
     });
-    setTimeout(()=>{if(!done){done=true;rej(new Error("timeout"));try{peer.destroy()}catch(e){}}},12000);
+    setTimeout(()=>{if(!done){done=true;rej(new Error("timeout"));try{peer.destroy()}catch(e){}}},15000);
   });
 }
 function share(){
@@ -403,14 +400,24 @@ function share(){
   else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$("net").textContent="Lien copié. Envoie-le à ton ami."}).catch(()=>{});
 }
 $("sh").onclick=share;
-if(window.Peer){R={join:name=>mkRoom(name,me==1)}}
-else if(window.claude&&claude.use)claude.use("room").then(r=>{if(r)R=r}).catch(()=>{});
+const CFG={config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:["turn:openrelay.metered.ca:80","turn:openrelay.metered.ca:443?transport=tcp"],username:"openrelayproject",credential:"openrelayproject"}]}};
+function lp(u){return new Promise(ok=>{const s=document.createElement("script");s.src=u;s.onload=()=>ok(!!window.Peer);s.onerror=()=>ok(false);document.head.appendChild(s)})}
+let rp=null;
+function ensureR(){
+  if(R)return Promise.resolve(R);
+  return rp||(rp=(async()=>{
+    if(!window.Peer)for(const u of ["https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js","https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"])if(await lp(u))break;
+    if(window.Peer)R={join:name=>mkRoom(name,me==1)};
+    else if(window.claude&&claude.use){try{const r=await claude.use("room");if(r)R=r}catch(e){}}
+    rp=null;return R;
+  })());
+}
+ensureR();
 hide("on",false);
 
 if(/^#[a-z0-9]{3,8}$/i.test(location.hash)){
   hide("pn",false);$("cd").value=location.hash.slice(1);
-  if(R)startOn(location.hash.slice(1).toLowerCase(),false);
-  else {hide("net",false);$("net").textContent="Impossible de rejoindre : le module de jeu en ligne n’est pas chargé."}
+  startOn(location.hash.slice(1).toLowerCase(),false);
 }
 let dp=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;hide("inst",false)});
