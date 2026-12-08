@@ -14,14 +14,14 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#14181f;--panel:#1e2530;--line:#2c3544;--ink:#f1ece0;--muted:#9aa3b0;--sand:#e8d6ae;--wood:#6b4426;--gold:#e8b43c;--ivory:#f4ecd6;--lat:#b5432b;color-scheme:dark;box-sizing:border-box}
+:root{--bg:#14181f;--panel:#1e2530;--line:#2c3544;--ink:#f1ece0;--muted:#9aa3b0;--sand:#e8d6ae;--wood:#6b4426;--gold:#e8b43c;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 main{max-width:560px;margin:0 auto;padding:12px 14px 20px;display:flex;flex-direction:column;gap:10px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1{font:700 1.7rem/1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:.01em}
-h1 small{display:block;font:400 .78rem/1.3 system-ui,sans-serif;color:var(--muted);margin-top:4px;letter-spacing:0}
+h1{font:700 1.7rem/1 Georgia,"Times New Roman",serif;margin:0}
+h1 small{display:block;font:400 .78rem/1.3 system-ui,sans-serif;color:var(--muted);margin-top:4px}
 button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;transition:transform .1s,background .15s}
 button:active{transform:scale(.97)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -37,7 +37,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 #st{margin:0;min-height:1.4em;font-weight:600;text-align:center}
 #st.warn{color:var(--gold)}
 #bd{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));aspect-ratio:1;width:100%;border:8px solid #2a1a0f;border-radius:10px;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.sq{display:grid;place-items:center;position:relative;min-width:0;min-height:0;overflow:hidden}
+.sq{display:grid;place-items:center;position:relative;min-width:0;min-height:0}
 .l{background:var(--sand)}
 .d{background:var(--wood)}
 .last.d{background:#8a5a33}
@@ -48,9 +48,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .w{background:radial-gradient(circle at 35% 30%,#fffdf5,#d3c7a0);color:#7a4e2d}
 .b{background:radial-gradient(circle at 35% 30%,#d9654a,#7a2614);color:#ffd98a}
 .can{box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 3px var(--gold)}
-.last .pc{animation:pop .25s ease-out}
-@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.last .pc{animation:none}button{transition:none}}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
 .bar{display:flex;flex-wrap:wrap;gap:8px}
 .bar>*{flex:1 1 auto}
 input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;width:7em;min-height:44px}
@@ -60,13 +58,12 @@ input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var
 #end>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:320px;text-align:center}
 #end p{font:700 1.3rem/1.3 Georgia,serif;margin:0 0 16px}
 
-/* Optimisation responsive de l'interface */
 main{width:min(100%,980px)}
-#bd{touch-action:manipulation;aspect-ratio:1;max-width:100%;margin-inline:auto}
+#bd{touch-action:manipulation;margin-inline:auto}
 .pl{min-height:48px}.pl .pc{flex:0 0 auto}.bar{align-items:stretch}.bar button{min-width:0}
 #pn{align-items:center}#pn input{flex:1 1 110px;min-width:0;width:auto}#st{padding:2px 4px}
 @media (min-width:760px){main{display:grid;grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"head head" "board player1" "board status" "board player2" "board levels" "board actions" "board online" "board net" "board share";align-items:center;column-gap:22px;row-gap:12px;padding:22px}header{grid-area:head}#bd{grid-area:board;width:100%;max-width:min(100%,calc(100vh - 110px))}#pt{grid-area:player1}#pb{grid-area:player2}#st{grid-area:status;text-align:left}.seg{grid-area:levels}main>.bar:not(#pn){grid-area:actions;display:grid;grid-template-columns:1fr 1fr}#pn{grid-area:online;display:flex;flex-wrap:wrap}#net{grid-area:net}#sh{grid-area:share;width:100%}#inst{margin-left:auto}}
-@media (max-width:759px){main{padding:10px 12px max(16px,env(safe-area-inset-bottom));gap:9px}h1{font-size:1.45rem}#bd{width:min(100%,58svh);max-width:100%;border-width:6px;border-radius:8px}.pl{padding:7px 10px}.bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bar button{padding:9px 10px;font-size:.94rem}#pn{grid-template-columns:repeat(2,minmax(0,1fr))}#pn input{width:100%;min-width:0}#pn #cd{grid-column:1/-1}#st{font-size:.95rem}}
+@media (max-width:759px){main{padding:10px 12px max(16px,env(safe-area-inset-bottom));gap:9px}h1{font-size:1.45rem}#bd{width:min(100%,58svh);border-width:6px;border-radius:8px}.pl{padding:7px 10px}.bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bar button{padding:9px 10px;font-size:.94rem}#pn{grid-template-columns:repeat(2,minmax(0,1fr))}#pn input{width:100%;min-width:0}#pn #cd{grid-column:1/-1}#st{font-size:.95rem}}
 @media (max-width:380px){main{padding-inline:8px;gap:7px}h1{font-size:1.3rem}#bd{width:100%;border-width:5px}button{min-height:42px}.pl{gap:7px;padding:6px 8px}.pl span{font-size:.88rem}}
 @media (orientation:landscape) and (max-height:560px){main{width:min(100%,1000px);padding:8px 12px;gap:6px}#bd{width:min(56vh,calc(100vh - 95px))}h1{font-size:1.25rem}.pl{min-height:38px;padding:4px 8px}.bar button{min-height:38px;padding:6px 9px}}
 </style>
@@ -99,11 +96,12 @@ main{width:min(100%,980px)}
 <div id="end" class="hid" role="dialog" aria-modal="true"><div><p id="em"></p><div class="bar"><button id="er" class="pri">Rejouer</button><button id="ec">Fermer</button></div></div></div>
 <script>
 const N=10,D=[[1,1],[1,-1],[-1,1],[-1,-1]];
-let B,turn,hist,sel,moves,last,over,busy,noCap,msg,lvl=1,mode="ia",me=1,R=null,rm=null,g=null,n=0,code="",dis=false;
-try{const s=localStorage.getItem("dames-lvl");if(s!==null)lvl=+s}catch(e){}
+let B,turn,hist,sel,moves,last,over,busy,noCap,msg,lvl=1,mode="ia",me=1,R=null,rm=null,g=null,n=0,code="",dis=false,tm=0,anim=false,TL=0;
+try{const s=localStorage.getItem("dames-lvl");if(s!==null&&[0,1,2].includes(+s))lvl=+s}catch(e){}
 const bd=document.getElementById("bd"),st=document.getElementById("st");
 const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
 const col=p=>p>0?1:-1;
+const sq=a=>bd.querySelector(`[data-r="${a[0]}"][data-c="${a[1]}"]`);
 
 function caps(b,r0,c0){
   const p=b[r0][c0],cl=col(p),king=Math.abs(p)==2,res=[];
@@ -148,7 +146,15 @@ function gen(b,cl){
     const p=b[r][c];
     if(p&&col(p)==cl){cs.push(...caps(b,r,c));ss.push(...simple(b,r,c))}
   }
-  if(cs.length){const m=Math.max(...cs.map(x=>x.caps.length));return cs.filter(x=>x.caps.length==m)}
+  if(cs.length){
+    const m=Math.max(...cs.map(x=>x.caps.length)),seen=new Set(),out=[];
+    for(const x of cs){
+      if(x.caps.length!=m)continue;
+      const k=x.from+">"+x.to+">"+x.caps.map(y=>y+"").sort();
+      if(!seen.has(k)){seen.add(k);out.push(x)}
+    }
+    return out;
+  }
   return ss;
 }
 function apply(b,m){
@@ -163,32 +169,43 @@ function ev(b){
   let s=0;
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
     const p=b[r][c];if(!p)continue;
-    const v=Math.abs(p)==2?320:100+(p>0?N-1-r:r)*3;
+    let v;
+    if(Math.abs(p)==2)v=330;
+    else{const a=p>0?N-1-r:r;v=100+a*4+(a==0?6:0)+(c>1&&c<8&&a>2&&a<8?3:0)}
     s+=p>0?v:-v;
   }
   return s;
 }
-function mm(b,cl,d,a,be){
+function mm(b,cl,d,a,be,q){
+  if(Date.now()>TL)throw 0;
   const ms=gen(b,cl);
   if(!ms.length)return cl==1?-9999-d:9999+d;
-  if(!d)return ev(b);
+  if(d<=0&&(!ms[0].caps.length||q>=4))return ev(b);
+  const nq=d<=0?q+1:q;
   if(cl==1){
     let v=-1e9;
-    for(const m of ms){v=Math.max(v,mm(apply(b,m),-1,d-1,a,be));a=Math.max(a,v);if(a>=be)break}
+    for(const m of ms){v=Math.max(v,mm(apply(b,m),-1,d-1,a,be,nq));a=Math.max(a,v);if(a>=be)break}
     return v;
   }
   let v=1e9;
-  for(const m of ms){v=Math.min(v,mm(apply(b,m),1,d-1,a,be));be=Math.min(be,v);if(a>=be)break}
+  for(const m of ms){v=Math.min(v,mm(apply(b,m),1,d-1,a,be,nq));be=Math.min(be,v);if(a>=be)break}
   return v;
 }
 function ai(){
   const ms=gen(B,-1);
-  if(lvl==0)return ms[Math.random()*ms.length|0];
-  const d=lvl==1?2:4;
-  let best=1e9,bm=ms[0];
-  for(const m of ms){
-    const v=mm(apply(B,m),1,d-1,-1e9,1e9)+Math.random()*2;
-    if(v<best){best=v;bm=m}
+  if(lvl==0||ms.length==1)return ms[Math.random()*ms.length|0];
+  TL=Date.now()+(lvl==1?250:800);
+  let bm=ms[0];
+  for(let d=1;d<=(lvl==1?3:12);d++){
+    let best=1e9,cur=null;
+    try{
+      for(const m of ms){
+        const v=mm(apply(B,m),1,d-1,-1e9,1e9,0)+Math.random();
+        if(v<best){best=v;cur=m}
+      }
+    }catch(e){break}
+    bm=cur;
+    ms.unshift(...ms.splice(ms.indexOf(cur),1));
   }
   return bm;
 }
@@ -202,11 +219,11 @@ function play(m){
   const king=Math.abs(B[m.from[0]][m.from[1]])==2;
   noCap=(king&&!m.caps.length)?noCap+1:0;
   B=apply(B,m);turn=-turn;sel=null;last=m;
-  n++;legal();draw();
+  n++;anim=true;legal();draw();
   if(mode=="on"){send();return}
   if(!over&&turn==-1){
     busy=true;
-    setTimeout(()=>{busy=false;play(ai())},450);
+    tm=setTimeout(()=>{busy=false;play(ai())},350);
   }
 }
 function draw(){
@@ -229,6 +246,15 @@ function draw(){
     h+="</div>";
   }
   bd.innerHTML=h;
+  if(anim&&last&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    const f=sq(last.from),t=sq(last.to),e=t&&t.firstElementChild;
+    if(f&&e){
+      const a=f.getBoundingClientRect(),b=t.getBoundingClientRect();
+      t.style.zIndex=4;
+      e.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:"none"}],{duration:200,easing:"ease-out"}).onfinish=()=>{t.style.zIndex=""};
+    }
+  }
+  anim=false;
   st.textContent=over?msg:turn!=me?(mode=="on"?"Tour de l’adversaire…":"L’adversaire réfléchit…"):must?"À vous de jouer. Prise obligatoire.":"À vous de jouer.";
   st.classList.toggle("warn",!over&&turn==me&&!!must);
   $("cw").textContent=nw+(nw>1?" pions":" pion");
@@ -238,7 +264,7 @@ function draw(){
   $("tn").textContent=mode=="on"?"Adversaire":"Ordinateur";
   $("pb").classList.toggle("on",!over&&turn==me);
   $("pt").classList.toggle("on",!over&&turn!=me);
-  if(over&&!dis){$("em").textContent=msg;hide("er",$("n").classList.contains("hid"));hide("end",false)}
+  if(over&&!dis){$("em").textContent=msg;hide("er",$("n").classList.contains("hid"));hide("end",false);($("er").offsetParent?$("er"):$("ec")).focus()}
   netStatus();
 }
 bd.onclick=e=>{
@@ -251,10 +277,13 @@ bd.onclick=e=>{
   }
   sel=moves.some(m=>m.from[0]==r&&m.from[1]==c)?[r,c]:null;
   draw();
+  if(!sel&&moves.length&&moves[0].caps.length&&B[r][c]&&col(B[r][c])==me){st.textContent="Prise obligatoire : jouez un pion en surbrillance.";st.classList.add("warn")}
 };
+addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("end").classList.contains("hid"))$("ec").click()});
 function init(){
+  clearTimeout(tm);
   B=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>(r+c)%2==1?(r<4?-1:r>5?1:0):0));
-  turn=1;hist=[];sel=null;last=null;over=false;busy=false;noCap=0;n=0;dis=false;hide("end",true);
+  turn=1;hist=[];sel=null;last=null;over=false;busy=false;noCap=0;n=0;dis=false;anim=false;hide("end",true);
   legal();draw();
 }
 $("n").onclick=()=>{if(busy)return;if(mode=="on")g=rid();init();if(mode=="on")send()};
@@ -264,7 +293,7 @@ $("u").onclick=()=>{
   if(busy||mode=="on"||!hist.length)return;
   let s;
   do{s=hist.pop()}while(s.turn!=1&&hist.length);
-  B=s.B;turn=s.turn;noCap=s.noCap;last=s.last;sel=null;dis=false;hide("end",true);
+  B=s.B;turn=s.turn;noCap=s.noCap;last=s.last;sel=null;dis=false;anim=false;hide("end",true);
   legal();draw();
 };
 function setLv(){document.querySelectorAll(".lv").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.l==lvl))}
@@ -287,10 +316,12 @@ function send(){if(rm)rm.emit("state",{g,n,B,turn,noCap,last}).catch(()=>{})}
 function recv(m){
   if(m.isMe)return;
   const s=m.data;
-  if(!s||!Array.isArray(s.B)||s.B.length!=N)return;
+  if(!s||!Array.isArray(s.B)||s.B.length!=N||!s.B.every(r=>Array.isArray(r)&&r.length==N&&r.every(v=>[-2,-1,0,1,2].includes(v)))||(s.turn!=1&&s.turn!=-1)||typeof s.n!="number")return;
   if(s.g!==g){g=s.g;n=-1}
   if(s.n<=n)return;
-  B=s.B;turn=s.turn;noCap=s.noCap|0;last=s.last||null;n=s.n;sel=null;
+  B=s.B;turn=s.turn;noCap=s.noCap|0;n=s.n;sel=null;
+  last=s.last&&Array.isArray(s.last.from)&&Array.isArray(s.last.to)?s.last:null;
+  anim=!!last;dis=false;
   legal();draw();
 }
 async function startOn(c,host){
@@ -301,7 +332,10 @@ async function startOn(c,host){
   hide("u",true);hide("n",!host);
   init();
   let r2;
-  try{r2=await R.join("dames-"+c)}catch(e){$("net").textContent="Connexion impossible.";return}
+  try{r2=await R.join("dames-"+c)}catch(e){
+    if(host&&e&&e.type=="unavailable-id")return startOn(rid().slice(0,5),true);
+    $("net").textContent="Connexion impossible.";return;
+  }
   rm=r2;
   r2.on("state",recv);
   r2.on("hello",m=>{if(!m.isMe&&me==1)send()});
@@ -349,7 +383,7 @@ function mkRoom(id,host){
       conn=c;
       c.on("open",()=>pcb({joined:[{isMe:false}]}));
       c.on("data",m=>{if(m&&h[m.t])h[m.t]({isMe:false,data:m.d})});
-      c.on("close",()=>{if(conn===c){conn=null;pcb({joined:[]})}});
+      c.on("close",()=>{if(conn===c){conn=null;pcb({joined:[]});if(!host&&!peer.destroyed)setTimeout(link,2000)}});
       c.on("error",()=>{});
     };
     const link=()=>{if(!conn&&!peer.destroyed)setup(peer.connect(id,{reliable:true}))};
@@ -378,7 +412,6 @@ if(/^#[a-z0-9]{3,8}$/i.test(location.hash)){
   if(R)startOn(location.hash.slice(1).toLowerCase(),false);
   else {hide("net",false);$("net").textContent="Impossible de rejoindre : le module de jeu en ligne n’est pas chargé."}
 }
-/* Installation (PWA) */
 let dp=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;hide("inst",false)});
 addEventListener("appinstalled",()=>{dp=null;hide("inst",true)});
