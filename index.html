@@ -76,6 +76,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;width:7em;min-height:44px}
 #net,#ios{margin:0;color:var(--muted);font-size:.9rem}
 .hid{display:none!important}
+#bd{transition:transform .35s}
+#bd.v3{transform:perspective(900px) rotateX(36deg) scale(.97);transform-origin:50% 55%;margin:-3% 0 -11%;box-shadow:0 0 0 2px #2b1a0d,0 26px 30px -6px rgba(0,0,0,.6)}
+#bd.v3 .pc{box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 5px 0 rgba(0,0,0,.4),0 9px 8px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){#bd{transition:none}}
+.mnu{position:relative;flex:none}.bar #n{grid-column:1/-1}
+#mm{position:absolute;right:0;min-width:220px;top:calc(100% + 6px);z-index:4;display:grid;gap:4px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+#mm button{width:100%;text-align:left;white-space:nowrap;background:transparent;border-color:transparent}
+#rules{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,12,16,.72);z-index:5;padding:16px;overflow:auto}#rules>div{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:20px;max-width:420px}#rules h2{margin:0 0 8px;font:700 1.3rem "Iowan Old Style",Georgia,serif}#rules ul{margin:0 0 16px;padding-left:20px;display:grid;gap:8px}
+html.big body{font-size:19px}html.big button{min-height:52px;font-size:1.1rem}html.big #st{font-size:1.2rem}html.big .pl{min-height:56px}
 #end{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,12,16,.72);backdrop-filter:blur(3px);z-index:5;padding:20px}
 #end>div{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:26px 24px 22px;max-width:340px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 #end p{font:700 1.4rem/1.3 "Iowan Old Style",Palatino,Georgia,serif;margin:0 0 16px}
@@ -94,12 +103,12 @@ main{width:min(100%,980px)}
 <main>
 <header>
 <div class="brand"><i class="logo" aria-hidden="true"></i><h1>Jeu de dames<small>Plateau 10×10, prise obligatoire</small></h1></div>
-<div style="display:flex;gap:8px;align-items:center"><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button></div>
+<div style="display:flex;gap:8px;align-items:center"><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button><div class="mnu" id="ex"><button id="mt" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="mm">☰</button><div id="mm" class="hid" role="group" aria-label="Options"><button id="p2">2 joueurs</button><button id="v3b" aria-pressed="false">Vue 3D</button><button id="fl">⟲ Retourner</button><button id="tz" aria-pressed="false">A+ Grand</button><button id="rl">Règles</button></div></div></div>
 </header>
 <p id="ios" class="hid">Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
 <div class="pl" id="pt"><i class="pc mini b" id="ti"></i><b id="tn">Ordinateur</b><i class="led" aria-hidden="true"></i><span id="cb"></span></div>
 <div id="bd" tabindex="0" role="application" aria-label="Plateau de dames. Flèches pour se déplacer, Entrée pour choisir une case, Échap pour annuler."></div>
-<div class="pl" id="pb"><i class="pc mini w" id="bi"></i><b>Vous</b><i class="led" aria-hidden="true"></i><span id="cw"></span></div>
+<div class="pl" id="pb"><i class="pc mini w" id="bi"></i><b id="bn">Vous</b><i class="led" aria-hidden="true"></i><span id="cw"></span></div>
 <p id="st" role="status"></p>
 <div id="sr" class="sr" aria-live="polite"></div>
 <div id="opt"><div class="seg" role="group" aria-label="Niveau">
@@ -114,6 +123,7 @@ main{width:min(100%,980px)}
 <button id="hi">Indice</button>
 <button id="rv">Revoir le coup</button>
 <button id="on" class="hid">Jouer en ligne</button>
+<button id="rf" class="hid">↻ Rafraîchir</button>
 </div>
 <div id="pn" class="bar hid"><button id="cr">Créer une partie</button><input id="cd" maxlength="8" placeholder="code" aria-label="Code de la partie"><button id="jn">Rejoindre</button><button id="ia">Contre l’ordinateur</button></div>
 <p id="net" class="hid"></p>
@@ -121,10 +131,11 @@ main{width:min(100%,980px)}
 <div id="qm" class="bar hid"><button data-q="0">👍 Bien joué</button><button data-q="1">🙂 Merci</button><button data-q="2">🔁 Revanche ?</button><button data-q="3">⏳ Je réfléchis</button></div>
 <div id="tt" class="hid" role="status"></div>
 </main>
+<div id="rules" class="hid" role="dialog" aria-modal="true" aria-label="Règles du jeu"><div><h2>Règles</h2><ul><li>Plateau 10×10, 20 pions chacun. Les blancs commencent.</li><li>Un pion avance d’une case en diagonale vers l’avant sur les cases foncées.</li><li>La prise est obligatoire, en avant comme en arrière, et il faut prendre le plus grand nombre de pions possible.</li><li>Un pion qui termine son coup sur la dernière rangée devient dame ♛.</li><li>La dame se déplace et prend de loin, en diagonale, sur autant de cases libres qu’elle veut.</li><li>Gagne celui qui prend tous les pions adverses ou les bloque. Nulle après 50 coups de dame d’affilée sans prise.</li></ul><button id="rc" class="pri">Compris</button></div></div>
 <div id="end" class="hid" role="dialog" aria-modal="true" aria-labelledby="em"><div><p id="em"></p><p id="bl" class="bl"></p><div class="bar"><button id="er" class="pri">Rejouer</button><button id="ec">Fermer</button></div></div></div>
 <script>
 const N=10,D=[[1,1],[1,-1],[-1,1],[-1,-1]];
-let B,turn,hist,sel,moves,last,over,busy,noCap,msg,lvl=1,mode="ia",me=1,R=null,rm=null,g=null,n=0,code="",dis=false,tm=0,anim=false,TL=0,aid=0,hm=null,amb=null,kc=null,rec=false,pc=1,snd=true,pcnt=[0,0],wk=null,wid=0,ac=null;
+let v3=false,flip=false,B,turn,hist,sel,moves,last,over,busy,noCap,msg,lvl=1,mode="ia",me=1,R=null,rm=null,g=null,n=0,code="",dis=false,tm=0,anim=false,TL=0,aid=0,hm=null,amb=null,kc=null,rec=false,pc=1,snd=true,pcnt=[0,0],wk=null,wid=0,ac=null;
 const wcb={},Q=["Bien joué !","Merci !","Revanche ?","Je réfléchis…"];
 try{snd=localStorage.getItem("dames-snd")!=="0";if(localStorage.getItem("dames-col")=="-1"){pc=-1;me=-1}}catch(e){}
 try{const s=localStorage.getItem("dames-lvl");if(s!==null&&[0,1,2].includes(+s))lvl=+s}catch(e){}
@@ -266,13 +277,13 @@ function legal(){
   moves=gen(B,turn);over=false;msg="";
   if(noCap>=50){over=true;msg="Match nul."}
   else if(mode=="ia"&&rep()>=3){over=true;msg="Match nul par répétition."}
-  else if(!moves.length){over=true;msg=turn==me?"Défaite. Vous n’avez plus de coup.":"Victoire ! L’adversaire est bloqué."}
+  else if(!moves.length){over=true;msg=mode=="2p"?(turn==1?"Les noirs":"Les blancs")+" gagnent la partie.":turn==me?"Défaite. Vous n’avez plus de coup.":"Victoire ! L’adversaire est bloqué."}
 }
 function play(m){
   hist.push({B,turn,noCap,last});
   const king=Math.abs(B[m.from[0]][m.from[1]])==2;
   noCap=(king&&!m.caps.length)?noCap+1:0;
-  B=apply(B,m);turn=-turn;sel=null;amb=null;hm=null;last=m;
+  B=apply(B,m);turn=-turn;if(mode=="2p")me=turn;sel=null;amb=null;hm=null;last=m;
   n++;anim=true;legal();draw();
   if(mode=="on"){send();return}
   save();
@@ -290,9 +301,11 @@ function draw(){
   const mv=new Set(moves.map(m=>m.from+"")),must=moves.length&&moves[0].caps.length>0;
   const dst=sel?moves.filter(m=>m.from+""==sel+""):[];
   if(!kc)kc=moves.length?moves[0].from.slice():[6,1];
+  const pm=mode=="2p"?1:me,fv=mode=="2p"?!flip:((me==1)!==flip);
+  $("p2").textContent=mode=="2p"?"Contre l’ordinateur":"2 joueurs";hide("p2",mode=="on");
   let h="",nw=0,nb=0;
   for(let i=0;i<100;i++){
-    const r=me==1?i/10|0:9-(i/10|0),c=me==1?i%10:9-i%10;
+    const r=fv?i/10|0:9-(i/10|0),c=fv?i%10:9-i%10;
     const p=B[r][c],here=[r,c]+"";
     let cl="sq "+((r+c)%2==1?"d":"l");
     if(last&&(last.from+""==here||last.to+""==here))cl+=" last";
@@ -304,17 +317,17 @@ function draw(){
     if(dst.some(m=>m.to+""==here))cl+=" dot";
     h+=`<div class="${cl}" data-r="${r}" data-c="${c}">`;
     if(p){
-      col(p)==me?nw++:nb++;
+      col(p)==pm?nw++:nb++;
       const can=turn==me&&col(p)==me&&must&&mv.has(here)&&!over;
       h+=`<span class="pc ${p>0?"w":"b"}${can?" can":""}">${Math.abs(p)==2?"♛":""}</span>`;
     }
-    if(i%10==0)h+=`<em class="co r">${me==1?10-r:r+1}</em>`;
-    if(i>=90)h+=`<em class="co f">${"abcdefghij"[me==1?c:9-c]}</em>`;
+    if(i%10==0)h+=`<em class="co r">${fv?10-r:r+1}</em>`;
+    if(i>=90)h+=`<em class="co f">${"abcdefghij"[fv?c:9-c]}</em>`;
     h+="</div>";
   }
   bd.innerHTML=h;
   if(anim&&last)feedback(last);
-  if(anim&&last&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  if(anim&&last&&!v3&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
     const t=sq(last.to),e=t&&t.firstElementChild,pts=[last.from,...(last.path||[])].map(sq);
     for(const c of last.caps||[]){const q=sq(c);if(q)q.insertAdjacentHTML("beforeend",`<span class="pc ${turn>0?"w":"b"} ghost"></span>`)}
     if(e&&e.animate&&pts.every(Boolean)){
@@ -324,15 +337,15 @@ function draw(){
     }
   }
   anim=false;
-  st.textContent=over?msg:turn!=me?(mode=="on"?"Tour de l’adversaire…":"L’adversaire réfléchit…"):must?"À vous de jouer. Prise obligatoire.":"À vous de jouer.";
-  if(last){const lm=document.createElement("small");lm.style.cssText="display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:2px";lm.textContent=(-turn==me?"Votre coup : ":"Coup adverse : ")+[last.from,...last.path].map(nm).join(" → ")+(last.caps.length?" · "+last.caps.length+(last.caps.length>1?" prises":" prise"):"");st.appendChild(lm)}
+  st.textContent=over?msg:mode=="2p"?"Au tour des "+(turn==1?"blancs":"noirs")+(must?". Prise obligatoire.":"."):turn!=me?(mode=="on"?"Tour de l’adversaire…":"L’adversaire réfléchit…"):must?"À vous de jouer. Prise obligatoire.":"À vous de jouer.";
+  if(last){const lm=document.createElement("small");lm.style.cssText="display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:2px";lm.textContent=(mode=="2p"?"Dernier coup : ":-turn==me?"Votre coup : ":"Coup adverse : ")+[last.from,...last.path].map(nm).join(" → ")+(last.caps.length?" · "+last.caps.length+(last.caps.length>1?" prises":" prise"):"");st.appendChild(lm)}
   st.classList.toggle("warn",!over&&turn==me&&!!must);
   pcnt=[nw,nb];showCnt();
-  $("bi").className="pc mini "+(me==1?"w":"b");
-  $("ti").className="pc mini "+(me==1?"b":"w");
-  $("tn").textContent=mode=="on"?"Adversaire":"Ordinateur";
-  $("pb").classList.toggle("on",!over&&turn==me);
-  $("pt").classList.toggle("on",!over&&turn!=me);
+  $("bi").className="pc mini "+(pm==1?"w":"b");
+  $("ti").className="pc mini "+(pm==1?"b":"w");
+  $("tn").textContent=mode=="on"?"Adversaire":mode=="2p"?"Noirs":"Ordinateur";$("bn").textContent=mode=="2p"?"Blancs":"Vous";
+  $("pb").classList.toggle("on",!over&&(mode=="2p"?turn==1:turn==me));
+  $("pt").classList.toggle("on",!over&&(mode=="2p"?turn==-1:turn!=me));
   if(!over)hide("end",true);
   if(over&&!rec&&mode=="ia"){rec=true;stat()}
   if(over&&!dis){$("em").textContent=msg;$("bl").textContent=mode=="ia"?bilan():"";hide("er",$("n").classList.contains("hid"));hide("end",false);($("er").offsetParent?$("er"):$("ec")).focus()}
@@ -378,7 +391,8 @@ $("ec").onclick=()=>{dis=true;hide("end",true)};
 $("u").onclick=()=>{
   if(busy||mode=="on"||!hist.length)return;
   let s;
-  do{s=hist.pop()}while(s.turn!=me&&hist.length);
+  do{s=hist.pop()}while(mode!="2p"&&s.turn!=me&&hist.length);
+  if(mode=="2p")me=s.turn;
   B=s.B;turn=s.turn;noCap=s.noCap;last=s.last;sel=null;dis=false;anim=false;hide("end",true);hm=null;amb=null;rec=false;
   legal();draw();save();
   if(!over&&turn!=me)aiMove();
@@ -408,7 +422,7 @@ function $(id){return document.getElementById(id)}
 function hide(id,v){$(id).classList.toggle("hid",v)}
 var DG="";
 function netStatus(){
-  hide("sh",!(mode=="on"&&me==1));hide("qm",mode!="on");
+  hide("sh",!(mode=="on"&&me==1));hide("qm",mode!="on");hide("rf",mode!="on");
   if(mode!="on"){hide("net",true);return}
   hide("net",false);
   const op=rm?rm.peers().filter(p=>!p.isMe).length:0;
@@ -416,6 +430,8 @@ function netStatus(){
   if(!op&&DG)$("net").textContent+=DG;
 }
 function saveOn(){try{localStorage.setItem("dames-on",JSON.stringify({code,host:me==1,B,turn,noCap,last,n,g,t:Date.now()}))}catch(e){}}
+function refresh(){if(mode!="on"||!rm)return;if(me==1)send();else rm.emit("hello",{}).catch(()=>{})}
+setInterval(()=>{if(mode=="on"&&rm&&!over&&turn!=me&&document.visibilityState=="visible")refresh()},4000);
 function send(){saveOn();if(rm)rm.emit("state",{g,n,B,turn,noCap,last}).catch(()=>{})}
 const iniB=()=>Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>(r+c)%2==1?(r<4?-1:r>5?1:0):0));
 const same=(a,b)=>a.flat().join()==b.flat().join();
@@ -463,6 +479,13 @@ async function startOn(c,host,rs){
   netStatus();
   setTimeout(()=>{if(mode=="on"&&rm===r2&&!r2.peers().length)$("net").textContent+=" Pas de connexion ? Essayez le même Wi‑Fi pour les deux joueurs : certains réseaux mobiles bloquent le jeu en ligne."},20000);
 }
+function to2p(){
+  mode="2p";me=1;g=null;try{localStorage.removeItem("dames-on")}catch(e){}
+  if(rm){rm.leave();rm=null}
+  document.querySelectorAll(".seg").forEach(x=>x.classList.add("hid"));
+  hide("u",false);hide("hi",true);hide("n",false);hide("pn",true);
+  init();
+}
 function toIa(){
   mode="ia";me=pc;g=null;try{localStorage.removeItem("dames-on")}catch(e){}
   try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
@@ -479,6 +502,22 @@ $("on").onclick=()=>{
 $("cr").onclick=()=>startOn(rid().slice(0,5),true);
 $("jn").onclick=()=>{const c=$("cd").value.trim().toLowerCase().replace(/[^a-z0-9]/g,"");if(c.length>=3)startOn(c,false)};
 $("ia").onclick=toIa;
+(()=>{const mt=$("mt"),mm=$("mm"),cl=()=>{mm.classList.add("hid");mt.setAttribute("aria-expanded","false")};
+mt.onclick=e=>{e.stopPropagation();const o=mm.classList.toggle("hid");mt.setAttribute("aria-expanded",!o)};
+mm.addEventListener("click",e=>{if(e.target.closest("button"))setTimeout(cl,0)});
+document.addEventListener("click",e=>{if(!e.target.closest("#ex"))cl()});
+addEventListener("keydown",e=>{if(e.key=="Escape")cl()})})();
+$("p2").onclick=()=>mode=="2p"?toIa():to2p();
+(()=>{const b=$("v3b"),ap=v=>{v3=v;bd.classList.toggle("v3",v);b.setAttribute("aria-pressed",v);b.textContent=v?"Vue 2D":"Vue 3D"};
+let v=false;try{v=localStorage.getItem("dames-3d")=="1"}catch(e){}ap(v);
+b.onclick=()=>{ap(!v3);try{localStorage.setItem("dames-3d",v3?"1":"0")}catch(e){}}})();
+$("fl").onclick=()=>{flip=!flip;draw()};
+$("rl").onclick=()=>hide("rules",false);
+$("rc").onclick=()=>hide("rules",true);
+(()=>{const z=$("tz"),ap=v=>{document.documentElement.classList.toggle("big",v);z.setAttribute("aria-pressed",v);z.textContent=v?"A− Normal":"A+ Grand"};
+let v=false;try{v=localStorage.getItem("dames-big")=="1"}catch(e){}ap(v);
+z.onclick=()=>{v=!v;ap(v);try{localStorage.setItem("dames-big",v?"1":"0")}catch(e){}}})();
+$("rf").onclick=()=>{refresh();toast("Partie rafraîchie")};
 document.querySelectorAll("#qm button").forEach(b=>b.onclick=()=>{const q=+b.dataset.q;if(rm){rm.emit("msg",{q}).catch(()=>{});toast("Vous : "+Q[q])}});
 $("rv").onclick=()=>{if(last&&!busy){anim=true;draw()}};
 $("cd").onkeydown=e=>{if(e.key=="Enter")$("jn").click()};
@@ -508,6 +547,11 @@ function mkRoom(id,host){
     const iv=setInterval(()=>{if(peer.destroyed){clearInterval(iv);return}if(conn&&conn.open){try{conn.send({t:"p"})}catch(e){}if(Date.now()-rx>16000)try{conn.close()}catch(e){}}},5000);
     peer.on("open",()=>{if(!done){done=true;res(room)}if(!host)link()});
     peer.on("connection",setup);
+    document.addEventListener("visibilitychange",()=>{
+      if(document.visibilityState!="visible"||peer.destroyed)return;
+      if(peer.disconnected)try{peer.reconnect()}catch(e){}
+      if(!host&&(!conn||!conn.open)){try{conn&&conn.close()}catch(e){}conn=null;link()}
+    });
     peer.on("disconnected",()=>{if(!peer.destroyed){DG=" Serveur de mise en relation déconnecté, nouvelle tentative…";netStatus();peer.reconnect()}});
     peer.on("error",e=>{
       if(!done){done=true;rej(e)}
@@ -556,7 +600,15 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;hide("inst",f
 addEventListener("appinstalled",()=>{dp=null;hide("inst",true)});
 $("inst").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;hide("inst",true)};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)hide("ios",false);
-if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){
+  const had=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{
+    const up=()=>{try{r.update()}catch(e){}};
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")up()});
+    setInterval(up,6e5);
+  }).catch(()=>{}));
+}
 </script>
 </body>
 </html>
