@@ -53,6 +53,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 #bd:focus{outline:none}#bd:focus-visible .kb{outline:3px solid #fff;outline-offset:-3px}
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #opt{display:flex;flex-direction:column;gap:8px}
+.tb{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.tb button{border:0;border-radius:0;flex:1;background:transparent;color:var(--muted);font-weight:600}
+.tb button+button{border-left:1px solid var(--line)}
+.tb button[aria-selected="true"]{background:var(--gold);color:#2a1d07}
+#pa{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #end p.bl{font:400 .9rem/1.3 system-ui,sans-serif;color:var(--muted);margin:-8px 0 18px}
 #tt{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold);padding:8px 16px;border-radius:20px;z-index:6;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .pc.mini{width:24px;height:24px;aspect-ratio:auto;font-size:13px;flex:none}
@@ -93,17 +98,23 @@ main{width:min(100%,980px)}
 #bd{touch-action:manipulation;margin-inline:auto;container-type:inline-size}
 .pl{min-height:48px}.pl .pc{flex:0 0 auto}.bar{align-items:stretch}.bar button{min-width:0}
 #pn{align-items:center}#pn input{flex:1 1 110px;min-width:0;width:auto}
-@media (min-width:760px){main{display:grid;grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"head head" "board player1" "board status" "board player2" "board levels" "board actions" "board online" "board net" "board share" "board chat";align-items:center;column-gap:22px;row-gap:12px;padding:22px}header{grid-area:head}#bd{grid-area:board;width:100%;max-width:min(100%,calc(100vh - 110px))}#pt{grid-area:player1}#pb{grid-area:player2}#st{grid-area:status;text-align:left}#opt{grid-area:levels}#qm{grid-area:chat}main>.bar:not(#pn){grid-area:actions;display:grid;grid-template-columns:1fr 1fr}#pn{grid-area:online;display:flex;flex-wrap:wrap}#net{grid-area:net}#sh{grid-area:share;width:100%}#inst{margin-left:auto}}
-@media (max-width:759px){main{padding:10px 12px max(16px,env(safe-area-inset-bottom));gap:9px}h1{font-size:1.45rem}#bd{width:min(100%,58svh);border-width:6px;border-radius:8px}.pl{padding:7px 10px}.bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bar button{padding:9px 10px;font-size:.94rem}#pn{grid-template-columns:repeat(2,minmax(0,1fr))}#pn input{width:100%;min-width:0}#pn #cd{grid-column:1/-1}#st{font-size:.95rem}}
+@media (min-width:760px){main{display:grid;grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"head head" "board player1" "board status" "board player2" "board levels" "board actions" "board online" "board net" "board share" "board chat";align-items:center;column-gap:22px;row-gap:12px;padding:22px}header{grid-area:head}#bd{grid-area:board;width:100%;max-width:min(100%,calc(100vh - 70px))}#pt{grid-area:player1}#pb{grid-area:player2}#st{grid-area:status;text-align:left}#opt{grid-area:levels}#qm{grid-area:chat}main>.bar:not(#pn){grid-area:actions;display:grid;grid-template-columns:1fr 1fr}#pn{grid-area:online;display:flex;flex-wrap:wrap}#net{grid-area:net}#sh{grid-area:share;width:100%}#inst{margin-left:auto}}
+@media (max-width:759px){main{padding:6px 6px max(12px,env(safe-area-inset-bottom));gap:7px}h1{font-size:1.45rem}#bd{width:100%;border-width:5px;border-radius:8px}.pl{padding:7px 10px}.bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bar button{padding:9px 10px;font-size:.94rem}#pn{grid-template-columns:repeat(2,minmax(0,1fr))}#pn input{width:100%;min-width:0}#pn #cd{grid-column:1/-1}#st{font-size:.95rem}}
 @media (max-width:380px){main{padding-inline:8px;gap:7px}h1{font-size:1.3rem}#bd{width:100%;border-width:5px}button{min-height:42px}.pl{gap:7px;padding:6px 8px}.pl span{font-size:.88rem}}
-@media (orientation:landscape) and (max-height:560px){main{width:min(100%,1000px);padding:8px 12px;gap:6px}#bd{width:min(56vh,calc(100vh - 95px))}h1{font-size:1.25rem}.pl{min-height:38px;padding:4px 8px}.bar button{min-height:38px;padding:6px 9px}}
+@media (orientation:landscape) and (max-height:560px){main{width:min(100%,1000px);padding:8px 12px;gap:6px}#bd{width:min(100%,calc(100vh - 70px))}h1{font-size:1.25rem}.pl{min-height:38px;padding:4px 8px}.bar button{min-height:38px;padding:6px 9px}}
+#opt{gap:4px}
+#opt button{min-height:28px;padding:2px 6px;font-size:.78rem;line-height:1.2;border-radius:8px}
+.tb,#opt .seg{border-radius:8px}
+#pa{gap:4px}
+#nb button{min-height:34px;padding:4px 10px;font-size:.9rem}
+html.big #opt button{min-height:40px;font-size:.95rem}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div class="brand"><i class="logo" aria-hidden="true"></i><h1>Jeu de dames<small>Plateau 10×10, prise obligatoire</small></h1></div>
-<div style="display:flex;gap:8px;align-items:center"><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button><div class="mnu" id="ex"><button id="mt" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="mm">☰</button><div id="mm" class="hid" role="group" aria-label="Options"><button id="p2">2 joueurs</button><button id="v3b" aria-pressed="false">Vue 3D</button><button id="fl">⟲ Retourner</button><button id="tz" aria-pressed="false">A+ Grand</button><button id="rl">Règles</button></div></div></div>
+<div style="display:flex;gap:8px;align-items:center"><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button><div class="mnu" id="ex"><button id="mt" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="mm">☰</button><div id="mm" class="hid" role="group" aria-label="Options"><button id="p2">2 joueurs</button><button id="v3b" aria-pressed="false">Vue 3D</button><button id="fl">⟲ Retourner</button><button id="tz" aria-pressed="false">A+ Grand</button><button id="am" aria-pressed="true">Auto-connexion : oui</button><button id="rl">Règles</button></div></div></div>
 </header>
 <p id="ios" class="hid">Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
 <div class="pl" id="pt"><i class="pc mini b" id="ti"></i><b id="tn">Ordinateur</b><i class="led" aria-hidden="true"></i><span id="cb"></span></div>
@@ -111,20 +122,21 @@ main{width:min(100%,980px)}
 <div class="pl" id="pb"><i class="pc mini w" id="bi"></i><b id="bn">Vous</b><i class="led" aria-hidden="true"></i><span id="cw"></span></div>
 <p id="st" role="status"></p>
 <div id="sr" class="sr" aria-live="polite"></div>
-<div id="opt"><div class="seg" role="group" aria-label="Niveau">
+<div class="bar" id="nb"><button id="n" class="pri">Nouvelle partie</button></div>
+<div id="opt"><div class="tb" id="tb" role="tablist" aria-label="Menu du jeu"><button class="tab" role="tab" data-t="0">Niveau</button><button class="tab" role="tab" data-t="1">Couleur</button><button class="tab" role="tab" data-t="2">Actions</button></div>
+<div class="tp" data-p="0" role="tabpanel"><div class="seg" role="group" aria-label="Niveau">
 <button class="lv" data-l="0" aria-pressed="false">Facile</button>
 <button class="lv" data-l="1" aria-pressed="true">Moyen</button>
 <button class="lv" data-l="2" aria-pressed="false">Fort</button>
-</div>
-<div class="seg" role="group" aria-label="Couleur"><button class="cl" data-c="1" aria-pressed="true">Je joue les blancs</button><button class="cl" data-c="-1" aria-pressed="false">Je joue les noirs</button></div></div>
-<div class="bar">
-<button id="n" class="pri">Nouvelle partie</button>
+</div></div>
+<div class="tp" data-p="1" role="tabpanel"><div class="seg" role="group" aria-label="Couleur"><button class="cl" data-c="1" aria-pressed="true">Je joue les blancs</button><button class="cl" data-c="-1" aria-pressed="false">Je joue les noirs</button></div></div>
+<div class="tp bar" id="pa" data-p="2" role="tabpanel">
 <button id="u">Annuler</button>
 <button id="hi">Indice</button>
 <button id="rv">Revoir le coup</button>
 <button id="on" class="hid">Jouer en ligne</button>
 <button id="rf" class="hid">↻ Rafraîchir</button>
-</div>
+</div></div>
 <div id="pn" class="bar hid"><button id="cr">Créer une partie</button><input id="cd" maxlength="8" placeholder="code" aria-label="Code de la partie"><button id="jn">Rejoindre</button><button id="ia">Contre l’ordinateur</button></div>
 <p id="net" class="hid"></p>
 <button id="sh" class="hid">Inviter un ami</button>
@@ -135,9 +147,10 @@ main{width:min(100%,980px)}
 <div id="end" class="hid" role="dialog" aria-modal="true" aria-labelledby="em"><div><p id="em"></p><p id="bl" class="bl"></p><div class="bar"><button id="er" class="pri">Rejouer</button><button id="ec">Fermer</button></div></div></div>
 <script>
 const N=10,D=[[1,1],[1,-1],[-1,1],[-1,-1]];
-let v3=false,flip=false,B,turn,hist,sel,moves,last,over,busy,noCap,msg,lvl=1,mode="ia",me=1,R=null,rm=null,g=null,n=0,code="",dis=false,tm=0,anim=false,TL=0,aid=0,hm=null,amb=null,kc=null,rec=false,pc=1,snd=true,pcnt=[0,0],wk=null,wid=0,ac=null;
+let v3=false,flip=false,B,turn,hist,sel,moves,last,over,busy,noCap,msg,lvl=1,mode="ia",me=1,R=null,rm=null,g=null,n=0,code="",dis=false,tm=0,anim=false,TL=0,aid=0,hm=null,amb=null,kc=null,rec=false,pc=1,snd=true,pcnt=[0,0],wk=null,wid=0,ac=null,FV=true,sess=0,woke=false,wk2=null,NM="",HINT=false,conning=false,lob=null,lobTm=0,lobOn=true;
 const wcb={},Q=["Bien joué !","Merci !","Revanche ?","Je réfléchis…"];
 try{snd=localStorage.getItem("dames-snd")!=="0";if(localStorage.getItem("dames-col")=="-1"){pc=-1;me=-1}}catch(e){}
+try{lobOn=localStorage.getItem("dames-auto")!=="0"}catch(e){}
 try{const s=localStorage.getItem("dames-lvl");if(s!==null&&[0,1,2].includes(+s))lvl=+s}catch(e){}
 const bd=document.getElementById("bd"),st=document.getElementById("st");
 const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
@@ -269,9 +282,16 @@ function workerSrc(){return "let TL=0,cnt=0;const N=10,D=[[1,1],[1,-1],[-1,1],[-
 function mkW(){try{
   wk=new Worker(URL.createObjectURL(new Blob([workerSrc()],{type:"text/javascript"})));
   wk.onmessage=e=>{const f=wcb[e.data.id];delete wcb[e.data.id];if(f)f.f(e.data.m)};
-  wk.onerror=()=>{wk=null;for(const id in wcb){const f=wcb[id];delete wcb[id];f.f(search(B,f.c,f.l))}};
+  wk.onerror=()=>{wk=null;for(const id in wcb){const f=wcb[id];delete wcb[id];let m;try{m=search(f.b,f.c,f.l)}catch(e){}f.f(m)}};
 }catch(e){wk=null}}
-function ask(c,l,f){const id=++wid;wcb[id]={f,c,l};if(wk)wk.postMessage({id,B,c,l});else setTimeout(()=>{const w=wcb[id];if(w){delete wcb[id];f(search(B,c,l))}},20)}
+function ask(c,l,f){
+  const id=++wid,b=B;let tmr=0;
+  const fin=m=>{clearTimeout(tmr);f(m)};
+  wcb[id]={f:fin,c,l,b};
+  tmr=setTimeout(()=>{const w=wcb[id];if(w){delete wcb[id];let m;try{m=search(b,c,Math.min(l,1))}catch(e){}f(m)}},7000);
+  if(wk)wk.postMessage({id,B:b,c,l});
+  else setTimeout(()=>{const w=wcb[id];if(w){delete wcb[id];let m;try{m=search(b,c,l)}catch(e){}fin(m)}},20)
+}
 function rep(){const k=x=>x.B.flat().join()+x.turn,c=k({B,turn});return 1+hist.filter(h=>k(h)==c).length}
 function legal(){
   moves=gen(B,turn);over=false;msg="";
@@ -287,9 +307,10 @@ function play(m){
   n++;anim=true;legal();draw();
   if(mode=="on"){send();return}
   save();
+  if(mode=="ia"&&lob&&busyG())lobStop();
   if(!over&&turn==-me)aiMove();
 }
-function aiMove(){busy=true;clearTimeout(tm);const my=++aid,c=-me,t0=Date.now();ask(c,lvl,m=>{tm=setTimeout(()=>{if(my!==aid)return;busy=false;if(mode=="ia"&&!over&&turn==c)play(m)},Math.max(0,350-(Date.now()-t0)))})}
+function aiMove(){busy=true;clearTimeout(tm);const my=++aid,c=-me,t0=Date.now();ask(c,lvl,m=>{tm=setTimeout(()=>{if(my!==aid)return;busy=false;if(mode=="ia"&&!over&&turn==c){m=m||moves[Math.random()*moves.length|0];if(m)play(m)}},Math.max(0,350-(Date.now()-t0)))})}
 function beep(f){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain();o.type="triangle";o.frequency.value=f;v.gain.setValueAtTime(.12,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.12);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+.13)}catch(e){}}
 function feedback(m){beep(m.caps.length?300:560);try{if(snd&&navigator.vibrate)navigator.vibrate(m.caps.length?[25,35,25]:12)}catch(e){}}
 function say(t){$("sr").textContent=t}
@@ -301,7 +322,7 @@ function draw(){
   const mv=new Set(moves.map(m=>m.from+"")),must=moves.length&&moves[0].caps.length>0;
   const dst=sel?moves.filter(m=>m.from+""==sel+""):[];
   if(!kc)kc=moves.length?moves[0].from.slice():[6,1];
-  const pm=mode=="2p"?1:me,fv=mode=="2p"?!flip:((me==1)!==flip);
+  const pm=mode=="2p"?1:me,fv=mode=="2p"?!flip:((me==1)!==flip);FV=fv;
   $("p2").textContent=mode=="2p"?"Contre l’ordinateur":"2 joueurs";hide("p2",mode=="on");
   let h="",nw=0,nb=0;
   for(let i=0;i<100;i++){
@@ -349,11 +370,11 @@ function draw(){
   if(!over)hide("end",true);
   if(over&&!rec&&mode=="ia"){rec=true;stat()}
   if(over&&!dis){$("em").textContent=msg;$("bl").textContent=mode=="ia"?bilan():"";hide("er",$("n").classList.contains("hid"));hide("end",false);($("er").offsetParent?$("er"):$("ec")).focus()}
-  netStatus();
+  tabs();netStatus();
 }
 function act(r,c){
   if(over||busy||turn!=me)return;
-  if(amb){const q=amb.filter(m=>m.path.slice(0,-1).some(p=>p[0]==r&&p[1]==c));if(q.length==1)return play(q[0]);amb=null;sel=null;draw();return}
+  if(amb){const q=amb.filter(m=>m.path.slice(0,-1).some(p=>p[0]==r&&p[1]==c));if(q.length==1)return play(q[0]);if(q.length>1){amb=q;draw();st.textContent="Deux trajets possibles : touchez une case du trajet voulu.";st.classList.add("warn");return}amb=null;sel=null;draw();return}
   if(sel){
     const c2=moves.filter(m=>m.from+""==sel+""&&m.to[0]==r&&m.to[1]==c);
     if(c2.length==1)return play(c2[0]);
@@ -366,7 +387,7 @@ function act(r,c){
 }
 bd.onclick=e=>{const t=e.target.closest(".sq");if(t){kc=[+t.dataset.r,+t.dataset.c];act(kc[0],kc[1])}};
 bd.onkeydown=e=>{
-  const k=e.key,s=me==1?1:-1;let dr=0,dc=0;
+  const k=e.key,s=FV?1:-1;let dr=0,dc=0;
   if(k=="ArrowUp")dr=-s;else if(k=="ArrowDown")dr=s;else if(k=="ArrowLeft")dc=-s;else if(k=="ArrowRight")dc=s;
   else if(k=="Enter"||k==" "){e.preventDefault();act(kc[0],kc[1]);return}
   else if(k=="Escape"){sel=null;amb=null;draw();return}
@@ -376,7 +397,8 @@ bd.onkeydown=e=>{
   const p=B[kc[0]][kc[1]];
   say(nm(kc)+" : "+(p?(Math.abs(p)==2?"dame ":"pion ")+(p>0?"blanc":"noir")+(col(p)==me?" (à vous)":""):"vide")+(sel&&moves.some(m=>m.from+""==sel+""&&m.to+""==kc+"")?", destination possible":""));
 };
-addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("end").classList.contains("hid"))$("ec").click()});
+addEventListener("keydown",e=>{if(e.key!="Escape")return;if(!$("rules").classList.contains("hid"))hide("rules",true);else if(!$("end").classList.contains("hid"))$("ec").click()});
+$("rules").addEventListener("click",e=>{if(e.target.id=="rules")hide("rules",true)});
 function init(){
   clearTimeout(tm);
   B=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>(r+c)%2==1?(r<4?-1:r>5?1:0):0));
@@ -384,12 +406,13 @@ function init(){
   aid++;hm=null;amb=null;rec=false;
   legal();draw();save();
   if(mode=="ia"&&turn!=me)aiMove();
+  if(mode=="ia")lobKick(2000);
 }
 $("n").onclick=()=>{if(busy)return;if(mode=="on")g=rid();init();if(mode=="on")send()};
 $("er").onclick=()=>$("n").onclick();
 $("ec").onclick=()=>{dis=true;hide("end",true)};
 $("u").onclick=()=>{
-  if(busy||mode=="on"||!hist.length)return;
+  if(busy||mode=="on"||!hist.length||(mode!="2p"&&!hist.some(h=>h.turn==me)))return;
   let s;
   do{s=hist.pop()}while(mode!="2p"&&s.turn!=me&&hist.length);
   if(mode=="2p")me=s.turn;
@@ -403,6 +426,14 @@ document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{
   try{localStorage.setItem("dames-lvl",lvl)}catch(e){}
 });
 setLv();
+let tabSel=0;try{tabSel=Math.min(2,Math.max(0,+localStorage.getItem("dames-tab")||0))}catch(e){}
+function tabs(){
+  const ia=mode=="ia",t=ia?tabSel:2;
+  hide("tb",!ia);
+  document.querySelectorAll(".tab").forEach(b=>{const on=+b.dataset.t==t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+  document.querySelectorAll(".tp").forEach(p=>p.classList.toggle("hid",+p.dataset.p!=t));
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tabSel=+b.dataset.t;try{localStorage.setItem("dames-tab",tabSel)}catch(e){}tabs()});
 function setCl(){document.querySelectorAll(".cl").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.c==pc))}
 document.querySelectorAll(".cl").forEach(b=>b.onclick=()=>{
   const v=+b.dataset.c;if(v==pc||busy)return;
@@ -415,9 +446,9 @@ $("snd").onclick=()=>{snd=!snd;try{localStorage.setItem("dames-snd",snd?"1":"0")
 $("hi").onclick=()=>{
   if(mode!="ia"||busy||over||turn!=me)return;
   const my=aid;busy=true;st.textContent="Je cherche un bon coup…";
-  ask(me,2,m=>{busy=false;if(my!==aid||over||turn!=me)return;hm=m;draw();st.textContent="Indice : "+[m.from,...m.path].map(nm).join(" → ");setTimeout(()=>{if(hm===m){hm=null;draw()}},5000)});
+  ask(me,2,m=>{busy=false;if(my!==aid||over||turn!=me||!m)return;hm=m;draw();st.textContent="Indice : "+[m.from,...m.path].map(nm).join(" → ");setTimeout(()=>{if(hm===m){hm=null;draw()}},5000)});
 };
-function rid(){return Math.random().toString(36).slice(2,8)}
+function rid(){const a="abcdefghjkmnpqrstuvwxyz23456789";let t="";for(let i=0;i<6;i++)t+=a[Math.random()*a.length|0];return t}
 function $(id){return document.getElementById(id)}
 function hide(id,v){$(id).classList.toggle("hid",v)}
 var DG="";
@@ -426,21 +457,29 @@ function netStatus(){
   if(mode!="on"){hide("net",true);return}
   hide("net",false);
   const op=rm?rm.peers().filter(p=>!p.isMe).length:0;
-  $("net").textContent=!rm?"Connexion…":op?"Partie en ligne "+code+". Vous jouez les "+(me==1?"blancs":"noirs")+".":me==1?"En attente de l’adversaire. Code de la partie : "+code:"Adversaire introuvable. Vérifiez le code : "+code;
-  if(!op&&DG)$("net").textContent+=DG;
+  let t=!rm?(NM||"Connexion…"):op?"Partie en ligne "+code+". Vous jouez les "+(me==1?"blancs":"noirs")+".":me==1?"En attente de l’adversaire. Code de la partie : "+code:"Connexion à l’adversaire… Nouvelle tentative automatique si besoin. Code : "+code;
+  if(rm&&!op&&DG)t+=DG;
+  if(rm&&!op&&HINT)t+=" Toujours pas connecté ? Essayez le même Wi‑Fi pour les deux joueurs : certains réseaux mobiles bloquent le jeu en ligne.";
+  if(navigator.onLine===false)t+=" Hors ligne : reconnexion automatique dès le retour du réseau.";
+  $("net").textContent=t;
 }
+function setNet(t){NM=t;netStatus()}
 function saveOn(){try{localStorage.setItem("dames-on",JSON.stringify({code,host:me==1,B,turn,noCap,last,n,g,t:Date.now()}))}catch(e){}}
-function refresh(){if(mode!="on"||!rm)return;if(me==1)send();else rm.emit("hello",{}).catch(()=>{})}
-setInterval(()=>{if(mode=="on"&&rm&&!over&&turn!=me&&document.visibilityState=="visible")refresh()},4000);
+function nudge(){woke=true;if(wk2)wk2()}
+function refresh(){if(mode!="on")return;if(!rm){nudge();return}if(me==1)send();else rm.emit("hello",{}).catch(()=>{})}
+setInterval(()=>{
+  if(mode!="on")return;
+  if(!rm){if(!conning)connectOn(sess,true);return}
+  if(!over&&turn!=me&&document.visibilityState=="visible")refresh();
+},4000);
 function send(){saveOn();if(rm)rm.emit("state",{g,n,B,turn,noCap,last}).catch(()=>{})}
-const iniB=()=>Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>(r+c)%2==1?(r<4?-1:r>5?1:0):0));
 const same=(a,b)=>a.flat().join()==b.flat().join();
 function recv(m){
   if(m.isMe)return;
   const s=m.data;
   if(!s||!okBoard(s.B)||(s.turn!=1&&s.turn!=-1)||typeof s.n!="number"||typeof s.g!="string")return;
   if(s.g!==g){
-    if(g!==null&&!same(s.B,iniB()))return;
+    if(me==1)return;
     g=s.g;n=-1;
   }else{
     if(s.n<=n)return;
@@ -451,43 +490,84 @@ function recv(m){
   anim=!!last;dis=false;
   legal();draw();saveOn();
 }
-async function startOn(c,host,rs){
-  hide("net",false);$("net").textContent="Connexion…";
-  if(!await ensureR()){$("net").textContent="Module en ligne introuvable. Vérifiez votre connexion Internet ou ajoutez peerjs.min.js à côté de index.html.";return}
-  if(rm){await rm.leave();rm=null}
-  await loadIce();
-  code=c;mode="on";me=host?1:-1;g=host?rid():null;
-  document.querySelectorAll(".seg").forEach(x=>x.classList.add("hid"));
-  hide("u",true);hide("hi",true);hide("n",!host);
-  init();
-  if(rs){const v=rs.sv;B=v.B;turn=v.turn;noCap=v.noCap|0;last=okLast(v.last)?v.last:null;n=v.n|0;g=typeof v.g=="string"?v.g:g;legal();draw()}
-  let r2;
-  try{r2=await R.join("dames-"+c)}catch(e){
-    if(host&&e&&e.type=="unavailable-id"){if(rs&&rs.tries++<5){await new Promise(r=>setTimeout(r,3000));return startOn(c,true,rs)}return startOn(rid().slice(0,5),true)}
-    $("net").textContent="Connexion impossible"+(e&&e.type?" ("+e.type+")":"")+". Vérifiez Internet et réessayez.";return;
+const why=t=>t=="module"?"Module en ligne introuvable (vérifiez Internet).":t=="timeout"||t=="closed"?"Serveur de mise en relation injoignable.":"Connexion impossible"+(t?" ("+t+")":"")+".";
+async function countdown(my,d,txt){
+  woke=false;
+  for(let k=d;k>0&&my===sess&&!woke;k--){
+    setNet(txt+" Nouvelle tentative dans "+k+" s…");
+    await new Promise(r=>{const t=setTimeout(r,1000);wk2=()=>{clearTimeout(t);r()}});
   }
-  rm=r2;
+  wk2=null;
+}
+async function connectOn(my,keep){
+  conning=true;let tries=0,idt=0;
+  try{
+    while(my===sess&&mode=="on"){
+      setNet("Connexion…");
+      try{
+        if(!await ensureR())throw{type:"module"};
+        if(my!==sess)return;
+        await loadIce();
+        if(my!==sess)return;
+        const r2=await R.join("dames-"+code);
+        if(my!==sess){try{r2.leave()}catch(e){}return}
+        attach(r2,my);return;
+      }catch(e){
+        if(my!==sess)return;
+        const t=e&&e.type;
+        if(me==1&&t=="unavailable-id"){
+          if(keep&&idt++<10){await countdown(my,3,"Reprise de la partie…");continue}
+          code=rid().slice(0,5);keep=false;$("cd").value=code;saveOn();continue;
+        }
+        tries++;
+        await countdown(my,Math.min(20,2+tries*2),why(t));
+      }
+    }
+  }finally{if(my===sess)conning=false}
+}
+function attach(r2,my){
+  rm=r2;NM="";HINT=false;
   r2.on("state",recv);
   r2.on("msg",m=>{if(!m.isMe&&m.data&&Q[m.data.q])toast("Adversaire : "+Q[m.data.q])});
   r2.on("hello",m=>{if(!m.isMe&&me==1)send()});
-  r2.onPeers(ch=>{netStatus();if(me==1&&ch.joined.some(p=>!p.isMe))send()});
-  if(!host){
+  r2.onPeers(ch=>{
+    if(ch.joined.length)HINT=false;
+    netStatus();
+    if(ch.joined.some(p=>!p.isMe)){if(me==1)send();else r2.emit("hello",{}).catch(()=>{})}
+  });
+  if(r2.onDead)r2.onDead(()=>{
+    if(rm!==r2||my!==sess)return;
+    rm=null;netStatus();toast("Connexion perdue : reconnexion automatique…");
+    connectOn(my,true);
+  });
+  if(me!=1){
     const hi=()=>r2.emit("hello",{}).catch(()=>{});
     hi();
     const t=setInterval(()=>{if(g||rm!==r2){clearInterval(t);return}hi()},1500);
   }
   netStatus();
-  setTimeout(()=>{if(mode=="on"&&rm===r2&&!r2.peers().length)$("net").textContent+=" Pas de connexion ? Essayez le même Wi‑Fi pour les deux joueurs : certains réseaux mobiles bloquent le jeu en ligne."},20000);
+  setTimeout(()=>{if(mode=="on"&&rm===r2&&!r2.peers().length){HINT=true;netStatus()}},20000);
+}
+function startOn(c,host,rs){
+  const my=++sess;conning=true;lobStop();
+  if(rm){const o=rm;rm=null;try{o.leave()}catch(e){}}
+  code=c;mode="on";me=host?1:-1;g=host?rid():null;NM="";HINT=false;
+  document.querySelectorAll(".seg").forEach(x=>x.classList.add("hid"));
+  hide("u",true);hide("hi",true);hide("n",!host);
+  init();
+  if(rs){const v=rs.sv;B=v.B;turn=v.turn;noCap=v.noCap|0;last=okLast(v.last)?v.last:null;n=v.n|0;g=typeof v.g=="string"?v.g:g;legal();draw()}
+  $("cd").value=code;
+  return connectOn(my,!!rs);
 }
 function to2p(){
-  mode="2p";me=1;g=null;try{localStorage.removeItem("dames-on")}catch(e){}
+  lobStop();sess++;conning=false;NM="";mode="2p";me=1;g=null;try{localStorage.removeItem("dames-on")}catch(e){}
   if(rm){rm.leave();rm=null}
   document.querySelectorAll(".seg").forEach(x=>x.classList.add("hid"));
   hide("u",false);hide("hi",true);hide("n",false);hide("pn",true);
   init();
 }
 function toIa(){
-  mode="ia";me=pc;g=null;try{localStorage.removeItem("dames-on")}catch(e){}
+  sess++;conning=false;NM="";mode="ia";lobKick(1500);me=pc;g=null;try{localStorage.removeItem("dames-on")}catch(e){}
   try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   if(rm){rm.leave();rm=null}
   document.querySelectorAll(".seg").forEach(x=>x.classList.remove("hid"));
@@ -517,50 +597,146 @@ $("rc").onclick=()=>hide("rules",true);
 (()=>{const z=$("tz"),ap=v=>{document.documentElement.classList.toggle("big",v);z.setAttribute("aria-pressed",v);z.textContent=v?"A− Normal":"A+ Grand"};
 let v=false;try{v=localStorage.getItem("dames-big")=="1"}catch(e){}ap(v);
 z.onclick=()=>{v=!v;ap(v);try{localStorage.setItem("dames-big",v?"1":"0")}catch(e){}}})();
-$("rf").onclick=()=>{refresh();toast("Partie rafraîchie")};
+$("rf").onclick=()=>{refresh();if(rm&&rm.wake)rm.wake();toast(rm?"Partie rafraîchie":"Reconnexion en cours…")};
 document.querySelectorAll("#qm button").forEach(b=>b.onclick=()=>{const q=+b.dataset.q;if(rm){rm.emit("msg",{q}).catch(()=>{});toast("Vous : "+Q[q])}});
 $("rv").onclick=()=>{if(last&&!busy){anim=true;draw()}};
 $("cd").onkeydown=e=>{if(e.key=="Enter")$("jn").click()};
+mkW();
 if(!load())init();
-setCl();setSnd();mkW();
-function mkRoom(id,host){
+setCl();setSnd();
+function mkRoom(id,host,single){
   return new Promise((res,rej)=>{
-    const peer=host?new Peer(id,CFG):new Peer(undefined,CFG);
-    let conn=null,pcb=()=>{},h={},done=false,rx=Date.now();
+    let peer;
+    try{peer=host?new Peer(id,CFG):new Peer(undefined,CFG)}catch(e){rej(e);return}
+    let conn=null,pcb=()=>{},dcb=()=>{},h={},done=false,dead=false,sigOk=false,rx=Date.now(),rtm=0,ltm=0,bo=0,hb=0;
     const room={
       on:(t,f)=>{h[t]=f},
-      emit:(t,d)=>{if(conn&&conn.open)conn.send({t,d});return Promise.resolve()},
+      emit:(t,d)=>{if(conn&&conn.open){try{conn.send({t,d})}catch(e){}}return Promise.resolve()},
       peers:()=>conn&&conn.open?[{isMe:false}]:[],
       onPeers:f=>{pcb=f},
-      leave:()=>{try{peer.destroy()}catch(e){}return Promise.resolve()}
+      onDead:f=>{dcb=f},
+      wake:()=>wake(),
+      leave:()=>{kill();return Promise.resolve()}
+    };
+    const vis=()=>{if(document.visibilityState=="visible")wake()};
+    const kill=()=>{dead=true;clearTimeout(rtm);clearTimeout(ltm);clearInterval(hb);document.removeEventListener("visibilitychange",vis);removeEventListener("online",wake);try{peer.destroy()}catch(e){}};
+    const fail=e=>{if(done)return;done=true;kill();rej(e)};
+    // reconnexion au serveur de mise en relation, avec nouvelles tentatives
+    const recon=()=>{
+      clearTimeout(rtm);
+      if(dead||peer.destroyed||sigOk)return;
+      if(peer.disconnected){try{peer.reconnect()}catch(e){}}
+      rtm=setTimeout(recon,Math.min(12000,3000+(bo++)*2000));
+    };
+    // l'invité relance la liaison avec l'hôte tant qu'elle n'est pas ouverte
+    const again=ms=>{if(host)return;clearTimeout(ltm);ltm=setTimeout(link,ms)};
+    const link=()=>{
+      if(host||dead||peer.destroyed||(conn&&conn.open))return;
+      if(!sigOk||peer.disconnected){again(2000);return}
+      if(conn){const o=conn;conn=null;try{o.close()}catch(e){}}
+      let c=null;try{c=peer.connect(id,{reliable:true})}catch(e){}
+      if(c)setup(c);
+      again(12000);
     };
     const setup=c=>{
-      if(conn&&conn!==c)try{conn.close()}catch(e){}
-      conn=c;
-      c.on("open",()=>pcb({joined:[{isMe:false}]}));
-      c.on("data",m=>{rx=Date.now();if(m&&h[m.t])h[m.t]({isMe:false,data:m.d})});
-      c.on("close",()=>{if(conn===c){conn=null;pcb({joined:[]});if(!host&&!peer.destroyed)setTimeout(link,2000)}});
-      c.on("error",e=>{DG=" Erreur : "+(e&&e.type||"connexion")+".";netStatus()});
-      try{const pcx=c.peerConnection;if(pcx)pcx.addEventListener("iceconnectionstatechange",()=>{DG=" Réseau : "+pcx.iceConnectionState+".";netStatus()})}catch(e){}
+      if(conn&&conn!==c){const o=conn;conn=null;try{o.close()}catch(e){}}
+      conn=c;rx=Date.now();
+      const opened=()=>{if(conn!==c)return;rx=Date.now();DG="";clearTimeout(ltm);pcb({joined:[{isMe:false}]})};
+      c.on("open",opened);
+      if(c.open)opened();
+      c.on("data",m=>{if(conn!==c)return;rx=Date.now();if(m&&h[m.t])h[m.t]({isMe:false,data:m.d})});
+      c.on("close",()=>{if(conn!==c)return;conn=null;pcb({joined:[]});again(1500)});
+      c.on("error",e=>{if(conn!==c)return;DG=" Erreur : "+(e&&e.type||"connexion")+".";netStatus();if(!c.open)again(2000)});
+      try{const px=c.peerConnection;if(px)px.addEventListener("iceconnectionstatechange",()=>{if(conn!==c)return;const s=px.iceConnectionState;DG=" Réseau : "+s+".";netStatus();if(s=="failed")try{c.close()}catch(e){}})}catch(e){}
     };
-    const link=()=>{if(!conn&&!peer.destroyed)setup(peer.connect(id,{reliable:true}))};
-    const iv=setInterval(()=>{if(peer.destroyed){clearInterval(iv);return}if(conn&&conn.open){try{conn.send({t:"p"})}catch(e){}if(Date.now()-rx>16000)try{conn.close()}catch(e){}}},5000);
-    peer.on("open",()=>{if(!done){done=true;res(room)}if(!host)link()});
-    peer.on("connection",setup);
-    document.addEventListener("visibilitychange",()=>{
-      if(document.visibilityState!="visible"||peer.destroyed)return;
-      if(peer.disconnected)try{peer.reconnect()}catch(e){}
-      if(!host&&(!conn||!conn.open)){try{conn&&conn.close()}catch(e){}conn=null;link()}
+    const wake=()=>{
+      if(dead||peer.destroyed)return;
+      if(!sigOk){bo=0;recon()}
+      if(conn&&conn.open){rx=Date.now();try{conn.send({t:"p"})}catch(e){}}
+      else link();
+    };
+    hb=setInterval(()=>{
+      if(dead||peer.destroyed)return;
+      if(conn&&conn.open){
+        try{conn.send({t:"p"})}catch(e){}
+        if(Date.now()-rx>16000&&document.visibilityState=="visible"){try{conn.close()}catch(e){}}
+      }
+    },5000);
+    peer.on("open",()=>{sigOk=true;clearTimeout(rtm);bo=0;if(!done){done=true;res(room)}link()});
+    peer.on("connection",c=>{if(single&&conn&&conn.open){c.on("open",()=>{try{c.close()}catch(e){}});return}setup(c)});
+    peer.on("disconnected",()=>{
+      if(dead)return;
+      sigOk=false;DG=" Serveur de mise en relation déconnecté, nouvelle tentative…";netStatus();bo=0;
+      setTimeout(()=>{if(!dead&&!peer.destroyed)recon()},0);
     });
-    peer.on("disconnected",()=>{if(!peer.destroyed){DG=" Serveur de mise en relation déconnecté, nouvelle tentative…";netStatus();peer.reconnect()}});
+    peer.on("close",()=>{
+      if(dead)return;
+      kill();
+      if(!done){done=true;rej({type:"closed"});return}
+      dcb();
+    });
     peer.on("error",e=>{
-      if(!done){done=true;rej(e)}
-      else if(!host&&e.type=="peer-unavailable")setTimeout(link,2000);
-      else if(e.type!="peer-unavailable"){DG=" Erreur : "+e.type+".";netStatus()}
+      const t=e&&e.type;
+      if(!done){fail(e);return}
+      if(t=="peer-unavailable"){again(2000);return}
+      DG=" Erreur : "+(t||"réseau")+".";netStatus();
     });
-    setTimeout(()=>{if(!done){done=true;rej(new Error("timeout"));try{peer.destroy()}catch(e){}}},15000);
+    document.addEventListener("visibilitychange",vis);
+    addEventListener("online",wake);
+    setTimeout(()=>fail({type:"timeout"}),15000);
   });
 }
+
+// ===== Appariement automatique : deux visiteurs en même temps => partie en ligne =====
+function busyG(){return mode=="ia"&&!over&&hist.some(h=>h.turn==me)}
+function lobStop(){clearTimeout(lobTm);const l=lob;lob=null;if(l){clearTimeout(l.t);if(l.room)try{l.room.leave()}catch(e){}}}
+function lobKick(ms){clearTimeout(lobTm);lobTm=setTimeout(lobStart,ms||0)}
+async function lobStart(){
+  if(lob||!lobOn||mode!="ia"||busyG()||document.visibilityState!="visible"||navigator.onLine===false||/^#/.test(location.hash))return;
+  const tk=lob={room:null,t:0};
+  if(!await ensureR()||!window.Peer){if(lob===tk)lob=null;lobKick(15000);return}
+  if(lob!==tk)return;
+  let room=null,isHost=true;
+  try{room=await mkRoom("dames-auto",true,true)}
+  catch(e){
+    if(lob!==tk)return;
+    if(e&&e.type=="unavailable-id"){isHost=false;try{room=await mkRoom("dames-auto",false)}catch(e2){}}
+  }
+  if(lob!==tk){if(room)try{room.leave()}catch(e){}return}
+  if(!room){lob=null;lobKick(10000);return}
+  tk.room=room;
+  const dead=()=>{if(lob===tk){lob=null;lobKick(3000)}};
+  if(room.onDead)room.onDead(dead);
+  if(isHost){
+    let match=false,mt=0,pcode=null;
+    room.on("ack",()=>{
+      if(lob!==tk||!pcode)return;const c=pcode;
+      setTimeout(()=>{if(lob!==tk)return;lobStop();toast("Joueur trouvé ! Partie en ligne…");startOn(c,true)},500);
+    });
+    room.onPeers(ch=>{
+      if(!ch.joined.length){match=false;pcode=null;clearTimeout(mt);return}
+      if(busyG()){lobStop();return}
+      if(match)return;
+      match=true;pcode=rid().slice(0,5);
+      room.emit("match",{c:pcode});
+      mt=setTimeout(()=>{match=false;pcode=null},4000);
+    });
+  }else{
+    room.onPeers(()=>{});
+    room.on("match",m=>{
+      const c=m.data&&m.data.c;
+      if(lob!==tk||typeof c!="string"||!/^[a-z0-9]{3,8}$/.test(c)||busyG())return;
+      room.emit("ack",{});
+      setTimeout(()=>{if(lob!==tk||busyG())return;lobStop();toast("Joueur trouvé ! Partie en ligne…");startOn(c,false)},300);
+    });
+    tk.t=setTimeout(()=>{if(lob===tk&&!room.peers().length){lobStop();lobKick(1500)}},15000);
+  }
+}
+(()=>{const b=$("am"),ap=()=>{b.setAttribute("aria-pressed",lobOn);b.textContent="Auto-connexion : "+(lobOn?"oui":"non")};ap();
+b.onclick=()=>{lobOn=!lobOn;try{localStorage.setItem("dames-auto",lobOn?"1":"0")}catch(e){}ap();if(lobOn)lobKick(500);else lobStop();toast(lobOn?"Auto-connexion activée : deux joueurs connectés en même temps seront reliés.":"Auto-connexion désactivée.")}})();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")lobKick(500);else lobStop()});
+addEventListener("online",()=>lobKick(500));
+setInterval(()=>{if(lob&&busyG())lobStop()},4000);
 function share(){
   const u=location.href.split("#")[0]+"#"+code,f=location.protocol=="file:",t=f?"Viens jouer aux dames avec moi : ouvre le jeu, touche « Jouer en ligne », puis « Rejoindre » avec le code "+code:"Viens jouer aux dames avec moi : "+u;
   if(navigator.share)navigator.share({text:t}).catch(()=>{});
@@ -595,6 +771,10 @@ if(/^#[a-z0-9]{3,8}$/i.test(location.hash)){
     startOn(v.code,!!v.host,v.host&&okBoard(v.B)&&(v.turn==1||v.turn==-1)?{sv:v,tries:0}:null);
   }
 }catch(e){}}
+addEventListener("online",()=>{netStatus();if(mode!="on")return;toast("Connexion rétablie");nudge();if(rm&&rm.wake)rm.wake();refresh()});
+addEventListener("offline",()=>{netStatus();if(mode=="on")toast("Connexion perdue : reconnexion automatique…")});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&mode=="on"){nudge();if(rm&&rm.wake)rm.wake();refresh()}});
+lobKick(2500);
 let dp=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;hide("inst",false)});
 addEventListener("appinstalled",()=>{dp=null;hide("inst",true)});
@@ -604,7 +784,7 @@ if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){
   const had=!!navigator.serviceWorker.controller;let rl=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});
   addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{
-    const up=()=>{try{r.update()}catch(e){}};
+    const up=()=>{try{r.update()}catch(e){}};addEventListener("online",up);
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")up()});
     setInterval(up,6e5);
   }).catch(()=>{}));
