@@ -191,6 +191,7 @@ html.fp #pt{grid-area:player2}html.fp #pb{grid-area:player1}
 <button id="u">Annuler</button>
 <button id="hi">Indice</button>
 <button id="rv">Revoir le coup</button>
+<button id="rs">🏳️ Abandonner</button>
 <button id="on" class="hid">Jouer en ligne</button>
 <button id="rf" class="hid">↻ Rafraîchir</button>
 </div></div>
@@ -352,9 +353,11 @@ function ask(c,l,f){
   else setTimeout(()=>{const w=wcb[id];if(w){delete wcb[id];let m;try{m=search(b,c,l)}catch(e){}fin(m)}},20)
 }
 function rep(){const k=x=>x.B.flat().join()+x.turn,c=k({B,turn});return 1+hist.filter(h=>k(h)==c).length}
+var RS=0;
 function legal(){
   moves=gen(B,turn);over=false;msg="";
-  if(noCap>=50){over=true;msg="Match nul."}
+  if(RS){over=true;msg=mode=="2p"?(RS==1?"Les noirs":"Les blancs")+" gagnent la partie par abandon.":RS==me?"Défaite. Vous avez abandonné.":"Victoire ! L’adversaire a abandonné."}
+  else if(noCap>=50){over=true;msg="Match nul."}
   else if(mode=="ia"&&rep()>=3){over=true;msg="Match nul par répétition."}
   else if(!moves.length){over=true;msg=mode=="2p"?(turn==1?"Les noirs":"Les blancs")+" gagnent la partie.":turn==me?"Défaite. Vous n’avez plus de coup.":"Victoire ! L’adversaire est bloqué."}
 }
@@ -469,7 +472,7 @@ bd.onkeydown=e=>{
 addEventListener("keydown",e=>{if(e.key!="Escape")return;if(!$("rules").classList.contains("hid"))hide("rules",true);else if(!$("end").classList.contains("hid"))$("ec").click()});
 $("rules").addEventListener("click",e=>{if(e.target.id=="rules")hide("rules",true)});
 function init(){
-  clearTimeout(tm);
+  clearTimeout(tm);RS=0;
   B=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>(r+c)%2==1?(r<4?-1:r>5?1:0):0));
   turn=1;hist=[];sel=null;last=null;over=false;busy=false;noCap=0;n=0;dis=false;anim=false;hide("end",true);
   aid++;hm=null;amb=null;rec=false;
@@ -480,7 +483,15 @@ function init(){
 $("n").onclick=()=>{if(busy)return;if(mode=="on")g=rid();init();if(mode=="on")send()};
 $("er").onclick=()=>$("n").onclick();
 $("ec").onclick=()=>{dis=true;hide("end",true)};
-$("u").onclick=()=>{
+$("rs").onclick=()=>{
+  if(over||SPEC)return;
+  const c=mode=="2p"?turn:me;
+  if(!confirm((mode=="2p"?(turn==1?"Les blancs abandonnent":"Les noirs abandonnent"):"Tu abandonnes")+" cette partie ? Elle sera perdue."))return;
+  RS=c;
+  if(mode=="on"&&rm){const o={g,c};[0,1500,4000].forEach(d=>setTimeout(()=>{if(rm&&mode=="on")rm.emit("resign",o).catch(()=>{})},d))}
+  legal();draw();if(mode=="on"&&me==1)send();
+};
+$("u").onclick=()=>{if(RS)return;
   if(busy||mode=="on"||!hist.length||(mode!="2p"&&!hist.some(h=>h.turn==me)))return;
   let s;
   do{s=hist.pop()}while(mode!="2p"&&s.turn!=me&&hist.length);
@@ -541,12 +552,13 @@ setInterval(()=>{
   if(!rm){if(!conning)connectOn(sess,true);return}
   if(!over&&turn!=me&&document.visibilityState=="visible")refresh();
 },4000);
-function send(){saveOn();if(rm)rm.emit("state",{g,n,B,turn,noCap,last}).catch(()=>{})}
+function send(){saveOn();if(rm)rm.emit("state",{g,n,B,turn,noCap,last,rs:RS}).catch(()=>{})}
 const same=(a,b)=>a.flat().join()==b.flat().join();
 function recv(m){
   if(m.isMe)return;
   const s=m.data;
   if(!s||!okBoard(s.B)||(s.turn!=1&&s.turn!=-1)||typeof s.n!="number"||typeof s.g!="string")return;
+  if(s.g===g&&s.rs===-me&&!RS){RS=s.rs;legal();draw();saveOn();return}
   if(s.g!==g){
     if(me==1)return;
     g=s.g;n=-1;
@@ -599,6 +611,7 @@ function attach(r2,my){
   r2.on("state",recv);
   r2.on("msg",m=>{if(!m.isMe&&m.data&&Q[m.data.q])toast("Adversaire : "+Q[m.data.q])});
   r2.on("hello",m=>{if(!m.isMe&&me==1)send()});
+  r2.on("resign",m=>{const d=m.data;if(m.isMe||!d||d.g!==g||d.c!==-me||RS)return;RS=-me;legal();draw();saveOn()});
   r2.on("chat",m=>chatIn(m.data));
   r2.onPeers(ch=>{
     if(ch.joined.length)HINT=false;
@@ -1004,6 +1017,7 @@ function rT(){
     go.onclick=()=>{if(tp.length<3){toast("Il faut au moins 3 joueurs");return}const m=[];for(let a=0;a<tp.length;a++)for(let c=a+1;c<tp.length;c++)m.push({a,b:c,r:null});TRN={p:tp.slice(),m};svT();rT()};
     r.append(add,go);b.append(i,r);return;
   }
+  if(LR)b.append(oNote("🏁 Match terminé : "+LR+". Classement mis à jour ci-dessous.","#e8b43c"));
   const S=TRN.p.map(()=>[0,0,0,0]);
   TRN.m.forEach(m=>{if(m.r==null)return;const A=S[m.a],C=S[m.b];if(m.r==1){A[0]+=3;A[1]++;C[3]++}else if(m.r==0){C[0]+=3;C[1]++;A[3]++}else{A[0]++;C[0]++;A[2]++;C[2]++}});
   const rk=TRN.p.map((n,i)=>({n,s:S[i]})).sort((x,y)=>y.s[0]-x.s[0]||y.s[1]-x.s[1]),done=TRN.m.every(m=>m.r!=null);
@@ -1015,34 +1029,36 @@ function rT(){
   TRN.m.forEach((m,i)=>{
     const r=el("div","svr");
     r.append(el("span","",TRN.p[m.a]+" (blancs) contre "+TRN.p[m.b]+(m.r==null?"":m.r==1?" · "+TRN.p[m.a]+" gagne":m.r==0?" · "+TRN.p[m.b]+" gagne":" · nulle")));
-    if(m.r==null){const g=el("button","pri","Jouer");g.onclick=()=>{tcur=i;tstart=true;hide("tr",true);hide("end",true);to2p()};r.append(g)}
+    if(m.r==null){const g=el("button","pri","Jouer");g.onclick=()=>{LR="";tcur=i;tstart=true;hide("tr",true);hide("end",true);to2p()};r.append(g)}
     b.append(r);
   });
   const rs=el("button","","Nouveau tournoi");rs.onclick=()=>{if(confirm("Effacer ce tournoi ?")){TRN=null;tp=[];svT();rT()}};b.append(rs);
 }
-$("trn").onclick=()=>{OT?rO():rT();hide("tr",false)};$("trno").onclick=()=>{OT?rO():rOS();hide("tr",false)};$("trx").onclick=()=>{if(OT&&myS.s=="wait"&&tmatch<0){oSet("idle",-1);toast("Attente annulée. Rouvre ☰ › Tournoi en ligne pour relancer.")}hide("tr",true)};
+$("trn").onclick=()=>{OT?rO():rT();hide("tr",false)};$("trno").onclick=()=>{OT?rO():rOS();hide("tr",false)};$("trx").onclick=()=>{LR="";if(OT&&myS.s=="wait"&&tmatch<0){oSet("idle",-1);toast("Attente annulée. Rouvre ☰ › Tournoi en ligne pour relancer.")}hide("tr",true)};
 const _ex=extra;
 extra=function(){
   _ex();
+  $("rs").classList.toggle("hid",!!SPEC||!!over);
   document.documentElement.classList.toggle("fp",!!flip);
   document.querySelectorAll("#qm button[data-q]").forEach(b=>b.classList.toggle("hid",SPEC));
   if(SPEC&&st.firstChild){st.firstChild.textContent=over?msg:"👁 Spectateur · Au tour des "+(turn==1?"blancs":"noirs");$("bn").textContent="Noirs";$("tn").textContent="Blancs"}
   if(mode=="on"&&tmatch>=0&&OT&&OT.m[tmatch]){
     const m=OT.m[tmatch],ia=OT.p[m.a]==myN;$("bn").textContent=myN+(ia?" (blancs)":" (noirs)");$("tn").textContent=(OT.p[ia?m.b:m.a]||"Adversaire")+(ia?" (noirs)":" (blancs)");
     if(over){
-      const r=/^Victoire/.test(msg)?(ia?1:0):/^Défaite/.test(msg)?(ia?0:1):.5,k=tmatch;tmatch=-1;myS={s:"idle",i:-1};oPulse();
-      if(OT.host)oRes(k,r);else if(hub)hub.emit("res",{i:k,r});
-      setTimeout(()=>{hide("end",true);rO();hide("tr",false)},2000);
+      const r=/^Victoire/.test(msg)?(ia?1:0):/^Défaite/.test(msg)?(ia?0:1):.5,k=tmatch,mine=ia?r:1-r,opp=OT.p[ia?m.b:m.a]||"l’adversaire";tmatch=-1;myS={s:"idle",i:-1};oPulse();
+      LR=(mine==1?"🏆 Tu as gagné contre ":mine==0?"Tu as perdu contre ":"Match nul contre ")+opp+(/abandonn/.test(msg)?" (abandon)":"");
+      if(OT.host)oRes(k,r);else{if(OT.m[k]&&OT.m[k].r==null)OT.m[k].r=r;if(hub)hub.emit("res",{i:k,r})}
+      setTimeout(()=>{hide("end",true);rO();hide("tr",false)},1500);
     }
   }
   if(mode=="2p"&&tcur>=0&&TRN&&TRN.m[tcur]){
     const m=TRN.m[tcur];$("bn").textContent=TRN.p[m.a]+" (blancs)";$("tn").textContent=TRN.p[m.b]+" (noirs)";
-    if(over){m.r=/blancs gagnent/.test(msg)?1:/noirs gagnent/.test(msg)?0:.5;svT();tcur=-1;setTimeout(()=>{hide("end",true);rT();hide("tr",false)},1500)}
+    if(over){m.r=/blancs gagnent/.test(msg)?1:/noirs gagnent/.test(msg)?0:.5;svT();tcur=-1;LR=m.r==1?TRN.p[m.a]+" gagne contre "+TRN.p[m.b]:m.r==0?TRN.p[m.b]+" gagne contre "+TRN.p[m.a]:"Nulle entre "+TRN.p[m.a]+" et "+TRN.p[m.b];setTimeout(()=>{hide("end",true);rT();hide("tr",false)},1500)}
   }
 };
 
 // --- tournoi en ligne ---
-var OT=null,hub=null,tmatch=-1,myN="",myS={s:"idle",i:-1},INV="",LASTN=(()=>{try{return(localStorage.getItem("dames-nom")||"").slice(0,14)}catch(e){return""}})();
+var LR="",OT=null,hub=null,tmatch=-1,myN="",myS={s:"idle",i:-1},INV="",LASTN=(()=>{try{return(localStorage.getItem("dames-nom")||"").slice(0,14)}catch(e){return""}})();
 const svN=n=>{LASTN=n;try{localStorage.setItem("dames-nom",n)}catch(e){}};
 var PID=(()=>{try{let v=localStorage.getItem("dames-pid");if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem("dames-pid",v)}return v}catch(e){return cid}})();
 const oNm=()=>$("otn")?$("otn").value.trim().slice(0,14):"";
@@ -1134,7 +1150,9 @@ async function oJoin(){
     const d=m.data;if(!d||!Array.isArray(d.p)||!Array.isArray(d.m))return;
     const prev=oSnap();
     OT.p=d.p.slice(0,8).map(x=>String(x).slice(0,14));
+    const old=OT.m;
     OT.m=d.m.slice(0,28).map(x=>({a:x.a|0,b:x.b|0,r:x.r==null?null:+x.r}));
+    if(tmatch<0)OT.m.forEach((m,i)=>{if(m.r!=null&&old[i]&&old[i].r==null&&old[i].a==m.a&&old[i].b==m.b)oResToast(m)});
     OT.go=!!d.go;OT.last=Date.now();OT.stale=false;
     const pr={};OT.p.forEach(n=>{const x=(d.pr&&d.pr[n])||{};pr[n]={s:["idle","wait","play"].includes(x.s)?x.s:"idle",i:Number.isInteger(x.i)?x.i:-1,on:!!x.on}});OT.pr=pr;
     if(!OT.seen){OT.seen=true;oPulse()}
@@ -1149,7 +1167,12 @@ function oSwap(i){
   const m=OT&&OT.host&&OT.m[i];if(!m||m.r!=null)return;
   if(tmatch==i||OT.p.some(n=>{const e=oPe(n);return e.s=="play"&&e.i==i})){toast("Match en cours : permutation impossible");return}
   const t=m.a;m.a=m.b;m.b=t;oSend();rO()}
-function oRes(i,r){const m=OT&&OT.m[i];if(!m||m.r!=null||![0,.5,1].includes(r))return;m.r=r;oSend();rO()}
+function oResToast(m){
+  if(!OT||m.r==null)return;const my=OT.p.indexOf(myN);if(m.a==my||m.b==my)return;
+  const A=OT.p[m.a],B=OT.p[m.b];if(!A||!B)return;
+  toast("🏁 "+(m.r==1?A+" bat "+B:m.r==0?B+" bat "+A:A+" et "+B+" font match nul")+". Classement mis à jour.");
+}
+function oRes(i,r){const m=OT&&OT.m[i];if(!m||m.r!=null||![0,.5,1].includes(r))return;m.r=r;oResToast(m);oSend();rO()}
 // alertes : adversaire qui arrive, qui t'attend, qui se déconnecte
 function oAlerts(prev){
   if(!Object.keys(prev).length)return;
@@ -1178,7 +1201,7 @@ function oCheck(){
 }
 function oGo(i){
   const m=OT.m[i],my=OT.p.indexOf(myN),w=m.a==my;
-  oSet("play",i);tmatch=i;hide("tr",true);
+  LR="";oSet("play",i);tmatch=i;hide("tr",true);
   toast("Match lancé contre "+OT.p[w?m.b:m.a]+". Tu joues les "+(w?"blancs":"noirs")+".");
   startOn(OT.code+"m"+i,w);
 }
@@ -1249,7 +1272,8 @@ function rO(){
   const b=$("trb");b.textContent="";
   const my=OT.p.indexOf(myN),done=OT.m.length>0&&OT.m.every(m=>m.r!=null);
   b.append(el("p","","🌐 Tournoi en ligne · code : "+OT.code+(OT.host?" (à partager)":"")+" · Toi : "+myN));
-  oInvite(b);
+  if(LR)b.append(oNote("🏁 Match terminé : "+LR+". Classement mis à jour ci-dessous.","#e8b43c"));
+  if(OT.p.length<2)oInvite(b);
   b.append(oBanner(my));
   const S=OT.p.map(()=>[0,0,0,0]);
   OT.m.forEach(m=>{if(m.r==null||!S[m.a]||!S[m.b])return;const A=S[m.a],C=S[m.b];if(m.r==1){A[0]+=3;A[1]++;C[3]++}else if(m.r==0){C[0]+=3;C[1]++;A[3]++}else{A[0]++;C[0]++;A[2]++;C[2]++}});
@@ -1279,6 +1303,7 @@ function rO(){
     }
     b.append(r);
   });
+  if(OT.p.length>=2)oInvite(b);
   if(OT.host&&!OT.go){
     const lk=el("button","","🔒 Clôturer les inscriptions");
     lk.onclick=()=>{if(OT.p.length<2){toast("Il faut au moins 2 joueurs");return}if(!confirm("Plus aucun nouveau joueur ne pourra rejoindre. Clôturer les inscriptions ?"))return;OT.go=true;oSend();rO()};b.append(lk);
