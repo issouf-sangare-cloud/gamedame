@@ -1109,6 +1109,13 @@ function oErr(e,what){
   if(["timeout","network","server-error","socket-error","socket-closed","closed","server-full"].includes(t))return what+" impossible : le serveur de mise en relation ne répond pas. Vérifie ta connexion ou réessaie dans un moment.";
   return what+" impossible"+(t?" ("+t+")":"")+". Vérifie ta connexion.";
 }
+const OTK="dames-trn-online";
+function oSave(){
+  try{
+    if(!OT){localStorage.removeItem(OTK);return}
+    localStorage.setItem(OTK,JSON.stringify({role:OT.host?"host":"guest",code:OT.code,name:myN,p:OT.p,m:OT.m,go:OT.go,ids:OT.host?OT.ids:undefined}));
+  }catch(e){}
+}
 async function oCreate(){
   if(INV){toast("Ce lien permet seulement de rejoindre le tournoi.");return}
   if(oBusy)return;
@@ -1126,6 +1133,9 @@ async function oCreate(){
   oBusy=false;
   if(!hub){toast("Création impossible : réessaie dans un moment.");return}
   OT={code,host:true,p:[name],m:[],go:false,ids:{[name]:PID},pr:{}};
+  oHostAttach();oSave();rO();
+}
+function oHostAttach(){
   hub.on("join",m=>{
     const d=m.data||{},nm=String(d.name||"").trim().slice(0,14),id=String(d.id||"");if(!nm)return;
     const no=why=>hub.emit("deny",{id,why}),ex=OT.p.find(x=>x.toLowerCase()==nm.toLowerCase()),prev=oSnap();
@@ -1147,7 +1157,6 @@ async function oCreate(){
     if(!old||old.s!=s||old.i!=i||Date.now()-old.t>PRTTL){oSend();oAfter(prev)}});
   hub.on("res",m=>{const d=m.data;if(d)oRes(+d.i,+d.r)});
   hub.on("swap",m=>{const d=m.data;if(d)oSwap(+d.i)});
-  rO();
 }
 async function oJoin(){
   const name=oNm(),code=(INV||($("otc")?$("otc").value:"")||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -1155,7 +1164,10 @@ async function oJoin(){
   myN=name;svN(name);myS={s:"idle",i:-1};toast("Connexion au tournoi…");
   if(oBusy)return;oBusy=true;try{hub=await oRoom("dtrn-"+code,false,true)}catch(e){oBusy=false;toast(oErr(e,"Connexion"));return}oBusy=false;
   OT={code,host:false,p:[],m:[],go:false,pr:{},last:Date.now(),stale:false,seen:false};
-  hub.on("deny",m=>{const d=m.data;if(!d||d.id!==PID)return;toast(String(d.why||"Refusé").slice(0,80));try{hub&&hub.leave()}catch(e){}hub=null;OT=null;rOS()});
+  oGuestAttach(name,true);oSave();rO();
+}
+function oGuestAttach(name,fresh){
+  hub.on("deny",m=>{const d=m.data;if(!d||d.id!==PID)return;toast(String(d.why||"Refusé").slice(0,80));try{hub&&hub.leave()}catch(e){}hub=null;OT=null;oSave();rOS()});
   hub.on("tstate",m=>{
     const d=m.data;if(!d||!Array.isArray(d.p)||!Array.isArray(d.m))return;
     const prev=oSnap();
@@ -1166,13 +1178,35 @@ async function oJoin(){
     OT.go=!!d.go;OT.last=Date.now();OT.stale=false;
     const pr={};OT.p.forEach(n=>{const x=(d.pr&&d.pr[n])||{};pr[n]={s:["idle","wait","play"].includes(x.s)?x.s:"idle",i:Number.isInteger(x.i)?x.i:-1,on:!!x.on}});OT.pr=pr;
     if(!OT.seen){OT.seen=true;oPulse()}
-    oAfter(prev)});
+    oSave();oAfter(prev)});
   hub.onPeers(()=>hub.emit("join",{name,id:PID}));
-  const h0=hub;
-  setTimeout(()=>{if(OT&&!OT.host&&!OT.seen&&hub===h0){toast("Tournoi introuvable : vérifie le code, et que l’organisateur a gardé l’application ouverte.");try{h0.leave()}catch(e){}hub=null;OT=null;rOS()}},20000);
-  rO();
+  if(fresh){
+    const h0=hub;
+    setTimeout(()=>{if(OT&&!OT.host&&!OT.seen&&hub===h0){toast("Tournoi introuvable : vérifie le code, et que l’organisateur a gardé l’application ouverte.");try{h0.leave()}catch(e){}hub=null;OT=null;oSave();rOS()}},20000);
+  }
 }
-function oSend(){if(!hub||!OT||!OT.host)return;const pr={};OT.p.forEach(n=>{pr[n]=oPe(n)});hub.emit("tstate",{p:OT.p,m:OT.m,go:OT.go,pr})}
+// reprise automatique d'un tournoi enregistré (rechargement, fermeture de l'appli, coupure réseau)
+async function oResume(){
+  if(!OT||hub||oBusy)return;
+  oBusy=true;OT.restoring=true;OT.failed=false;if(trVis())rO();
+  const host=OT.host,code=OT.code,name=myN;
+  for(let k=0;k<(host?10:2)&&!hub&&OT;k++){
+    try{hub=await oRoom("dtrn-"+code,host,!host)}catch(e){
+      const t=e&&e.type;
+      if((host&&t=="unavailable-id")||["timeout","network","server-error","socket-error","socket-closed","closed"].includes(t)){await new Promise(r=>setTimeout(r,4000));continue}
+      break;
+    }
+  }
+  oBusy=false;
+  if(!OT){try{hub&&hub.leave()}catch(e){}hub=null;return}
+  OT.restoring=false;
+  if(!hub){OT.failed=true;toast("Tournoi enregistré, mais connexion impossible pour l’instant. Ouvre ☰ › Tournoi en ligne puis « Reconnecter ».");if(trVis())rO();return}
+  OT.last=Date.now();OT.stale=false;
+  if(host){oHostAttach();oSend()}else oGuestAttach(name,false);
+  toast(host?"✅ Tournoi repris : tu es toujours l’organisateur.":"✅ Reconnecté au tournoi.");
+  if(tmatch<0&&trVis())rO();
+}
+function oSend(){if(OT&&OT.host)oSave();if(!hub||!OT||!OT.host)return;const pr={};OT.p.forEach(n=>{pr[n]=oPe(n)});hub.emit("tstate",{p:OT.p,m:OT.m,go:OT.go,pr})}
 function oSwap(i){
   const m=OT&&OT.host&&OT.m[i];if(!m||m.r!=null)return;
   if(tmatch==i||OT.p.some(n=>{const e=oPe(n);return e.s=="play"&&e.i==i})){toast("Match en cours : permutation impossible");return}
@@ -1261,6 +1295,8 @@ function oInvite(b){
 function oNote(t,c){const d=el("div","",t);d.style.cssText="padding:10px 12px;border-radius:10px;margin:8px 0;border:1px solid "+c+";background:rgba(255,255,255,.05);line-height:1.35";return d}
 function oBanner(my){
   const G="#3ddc84",Y="#e8b43c",R="#d9654a",B="#4fc3f7";
+  if(OT.restoring)return oNote("🔄 Reprise du tournoi enregistré… Patiente quelques secondes : "+(OT.host?"tu redeviens l’organisateur.":"reconnexion à l’organisateur."),B);
+  if(!hub){const d=oNote("⚠️ Tournoi enregistré (classement conservé), mais non connecté.",R),x=el("button","pri","🔄 Reconnecter");x.style.marginTop="8px";x.onclick=oResume;d.append(el("br"),x);return d}
   if(!OT.host&&OT.stale)return oNote("⚠️ Plus de nouvelles de l’organisateur. Vérifie ta connexion : il doit garder l’application ouverte.",R);
   if(!OT.host&&!OT.seen)return oNote("Connexion à l’organisateur…",B);
   if(my<0)return oNote("Ton nom n’est pas dans le tournoi.",R);
@@ -1318,10 +1354,20 @@ function rO(){
     const lk=el("button","","🔒 Clôturer les inscriptions");
     lk.onclick=()=>{if(OT.p.length<2){toast("Il faut au moins 2 joueurs");return}if(!confirm("Plus aucun nouveau joueur ne pourra rejoindre. Clôturer les inscriptions ?"))return;OT.go=true;oSend();rO()};b.append(lk);
   }
-  const q=el("button","","Quitter le tournoi");q.onclick=()=>{if(!confirm(OT.host?"Tu es l’organisateur : quitter ferme le tournoi pour tout le monde. Quitter ?":"Quitter le tournoi ? Tu pourras le rejoindre avec le même code et le même nom."))return;try{hub&&hub.leave()}catch(e){}hub=null;OT=null;tmatch=-1;myS={s:"idle",i:-1};rOS()};b.append(q);
+  const q=el("button","","Quitter le tournoi");q.onclick=()=>{if(!confirm(OT.host?"Tu es l’organisateur : quitter ferme et supprime le tournoi pour tout le monde. Quitter ?":"Quitter le tournoi ? Tu pourras le rejoindre avec le même code et le même nom."))return;try{hub&&hub.leave()}catch(e){}hub=null;OT=null;oSave();tmatch=-1;myS={s:"idle",i:-1};rOS()};b.append(q);
 }
 
 (()=>{const m=/^#t-([a-z0-9]{3,8})$/i.exec(location.hash);if(!m)return;INV=m[1].toLowerCase();rOS();hide("tr",false);setTimeout(()=>{const n=$("otn");if(n)n.focus()},300)})();
+(()=>{
+  let sv=null;try{sv=JSON.parse(localStorage.getItem(OTK)||"null")}catch(e){}
+  if(!sv||typeof sv.code!="string"||typeof sv.name!="string"||!Array.isArray(sv.p)||!Array.isArray(sv.m))return;
+  if(INV&&INV!==sv.code)return;
+  myN=sv.name.slice(0,14);
+  OT={code:sv.code,host:sv.role=="host",p:sv.p.slice(0,8).map(x=>String(x).slice(0,14)),m:sv.m.slice(0,28).map(x=>({a:x.a|0,b:x.b|0,r:x.r==null?null:+x.r})),go:!!sv.go,pr:{},last:Date.now(),stale:false,seen:false,restoring:true};
+  if(OT.host){OT.ids=(sv.ids&&typeof sv.ids=="object")?sv.ids:{};OT.ids[myN]=PID}
+  if(trVis())rO();
+  oResume();
+})();
 $("fl2").onclick=()=>$("fl").click();
 </script>
 </body>
