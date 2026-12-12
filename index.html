@@ -171,7 +171,7 @@ html.fp #pt{grid-area:player2}html.fp #pb{grid-area:player1}
 <main>
 <header>
 <div class="brand"><i class="logo" aria-hidden="true"></i><h1>Jeu de dames<small>Plateau 10×10, prise obligatoire</small></h1></div>
-<div style="display:flex;gap:8px;align-items:center"><button id="fl2" aria-label="Retourner le plateau">⟲</button><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button><div class="mnu" id="ex"><button id="mt" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="mm">☰</button><div id="mm" class="hid" role="group" aria-label="Options"><button id="p2">2 joueurs</button><button id="v3b" aria-pressed="false">Vue 3D</button><button id="fl">⟲ Retourner</button><button id="tz" aria-pressed="false">A+ Grand</button><button id="am" aria-pressed="true">Auto-connexion : oui</button><button id="th">🎨 Thème : Bois</button><button id="pth">⚪ Pions : Classique</button><button id="sg">📤 Partager</button><button id="sav">💾 Enregistrer la partie</button><button id="lst">📂 Parties enregistrées</button><button id="trn">🏆 Tournoi entre amis</button><button id="rl">Règles</button></div></div></div>
+<div style="display:flex;gap:8px;align-items:center"><button id="fl2" aria-label="Retourner le plateau">⟲</button><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button><div class="mnu" id="ex"><button id="mt" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="mm">☰</button><div id="mm" class="hid" role="group" aria-label="Options"><button id="p2">2 joueurs</button><button id="v3b" aria-pressed="false">Vue 3D</button><button id="fl">⟲ Retourner</button><button id="tz" aria-pressed="false">A+ Grand</button><button id="am" aria-pressed="true">Auto-connexion : oui</button><button id="th">🎨 Thème : Bois</button><button id="pth">⚪ Pions : Classique</button><button id="sg">📤 Partager</button><button id="sav">💾 Enregistrer la partie</button><button id="lst">📂 Parties enregistrées</button><button id="trno">🌐 Tournoi en ligne</button><button id="trn">🏆 Tournoi local (1 téléphone)</button><button id="rl">Règles</button></div></div></div>
 </header>
 <p id="ios" class="hid">Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
 <div class="pl" id="pt"><i class="pc mini b" id="ti"></i><b id="tn">Ordinateur</b><i class="led" aria-hidden="true"></i><span id="cb"></span></div>
@@ -203,7 +203,7 @@ html.fp #pt{grid-area:player2}html.fp #pb{grid-area:player1}
 <div id="rules" class="hid" role="dialog" aria-modal="true" aria-label="Règles du jeu"><div><h2>Règles</h2><ul><li>Plateau 10×10, 20 pions chacun. Les blancs commencent.</li><li>Un pion avance d’une case en diagonale vers l’avant sur les cases foncées.</li><li>La prise est obligatoire, en avant comme en arrière, et il faut prendre le plus grand nombre de pions possible.</li><li>Un pion qui termine son coup sur la dernière rangée devient dame ♛.</li><li>La dame se déplace et prend de loin, en diagonale, sur autant de cases libres qu’elle veut.</li><li>Gagne celui qui prend tous les pions adverses ou les bloque. Nulle après 50 coups de dame d’affilée sans prise.</li></ul><button id="rc" class="pri">Compris</button></div></div>
 <div id="end" class="hid" role="dialog" aria-modal="true" aria-labelledby="em"><div><p id="em"></p><p id="bl" class="bl"></p><div class="bar"><button id="er" class="pri">Rejouer</button><button id="sb">Partager</button><button id="ec">Fermer</button></div></div></div>
 <div id="sv" class="hid" role="dialog" aria-modal="true" aria-label="Parties enregistrées"><div><h2>Parties enregistrées</h2><div id="svl"></div><button id="svx" class="pri">Fermer</button></div></div>
-<div id="tr" class="hid" role="dialog" aria-modal="true" aria-label="Tournoi entre amis"><div><h2>🏆 Tournoi entre amis</h2><div id="trb"></div><button id="trx" class="pri">Fermer</button></div></div>
+<div id="tr" class="hid" role="dialog" aria-modal="true" aria-label="Tournoi"><div><h2>🏆 Tournoi</h2><div id="trb"></div><button id="trx" class="pri">Fermer</button></div></div>
 <script>
 const N=10,D=[[1,1],[1,-1],[-1,1],[-1,-1]];
 let v3=false,flip=false,B,turn,hist,sel,moves,last,over,busy,noCap,msg,lvl=1,mode="ia",me=1,R=null,rm=null,g=null,n=0,code="",dis=false,tm=0,anim=false,TL=0,aid=0,hm=null,amb=null,kc=null,rec=false,pc=1,snd=true,pcnt=[0,0],wk=null,wid=0,ac=null,FV=true,sess=0,woke=false,wk2=null,NM="",HINT=false,conning=false,lob=null,lobTm=0,lobOn=true;
@@ -739,7 +739,7 @@ function mkRoom(id,host,single,spec){
         if(specs.length>=8){c.on("open",()=>{try{c.close()}catch(e){}});return}
         specs.push(c);
         c.on("open",()=>{toast("👁 Nouvelle connexion");if(h.hello)h.hello({isMe:false,data:{}})});
-        c.on("data",m=>{if(m&&["hello","chat","join","res"].includes(m.t)&&h[m.t])h[m.t]({isMe:false,data:m.d})});
+        c.on("data",m=>{if(m&&["hello","chat","join","res","pr","swap"].includes(m.t)&&h[m.t])h[m.t]({isMe:false,data:m.d})});
         c.on("close",()=>{specs=specs.filter(x=>x!==c)});c.on("error",()=>{specs=specs.filter(x=>x!==c)});
         return}
       if(single&&conn&&conn.open){c.on("open",()=>{try{c.close()}catch(e){}});return}setup(c)});
@@ -994,7 +994,7 @@ const svT=()=>{try{TRN?localStorage.setItem(TK,JSON.stringify(TRN)):localStorage
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function rT(){
   const b=$("trb");b.textContent="";
-  const ob=el("button","","🌐 Tournoi en ligne");ob.style.marginBottom="10px";ob.onclick=()=>{OT?rO():rOS()};b.append(ob);
+  const ob=el("button","","🌐 Passer au tournoi en ligne (chacun son téléphone)");ob.style.marginBottom="10px";ob.onclick=()=>{OT?rO():rOS()};b.append(ob);
   if(!TRN){
     b.append(el("p","",tp.length?"Joueurs : "+tp.join(", "):"Ajoute de 3 à 8 joueurs : chacun affronte tous les autres."));
     const i=el("input");i.maxLength=14;i.placeholder="Nom du joueur";i.style.cssText="width:100%;margin-bottom:8px";
@@ -1020,7 +1020,7 @@ function rT(){
   });
   const rs=el("button","","Nouveau tournoi");rs.onclick=()=>{if(confirm("Effacer ce tournoi ?")){TRN=null;tp=[];svT();rT()}};b.append(rs);
 }
-$("trn").onclick=()=>{OT?rO():rT();hide("tr",false)};$("trx").onclick=()=>hide("tr",true);
+$("trn").onclick=()=>{OT?rO():rT();hide("tr",false)};$("trno").onclick=()=>{OT?rO():rOS();hide("tr",false)};$("trx").onclick=()=>{if(OT&&myS.s=="wait"&&tmatch<0){oSet("idle",-1);toast("Attente annulée. Rouvre ☰ › Tournoi en ligne pour relancer.")}hide("tr",true)};
 const _ex=extra;
 extra=function(){
   _ex();
@@ -1030,7 +1030,7 @@ extra=function(){
   if(mode=="on"&&tmatch>=0&&OT&&OT.m[tmatch]){
     const m=OT.m[tmatch],ia=OT.p[m.a]==myN;$("bn").textContent=myN+(ia?" (blancs)":" (noirs)");$("tn").textContent=(OT.p[ia?m.b:m.a]||"Adversaire")+(ia?" (noirs)":" (blancs)");
     if(over){
-      const r=/^Victoire/.test(msg)?(ia?1:0):/^Défaite/.test(msg)?(ia?0:1):.5,k=tmatch;tmatch=-1;
+      const r=/^Victoire/.test(msg)?(ia?1:0):/^Défaite/.test(msg)?(ia?0:1):.5,k=tmatch;tmatch=-1;myS={s:"idle",i:-1};oPulse();
       if(OT.host)oRes(k,r);else if(hub)hub.emit("res",{i:k,r});
       setTimeout(()=>{hide("end",true);rO();hide("tr",false)},2000);
     }
@@ -1042,24 +1042,83 @@ extra=function(){
 };
 
 // --- tournoi en ligne ---
-var OT=null,hub=null,tmatch=-1,myN="";
+var OT=null,hub=null,tmatch=-1,myN="",myS={s:"idle",i:-1},INV="",LASTN=(()=>{try{return(localStorage.getItem("dames-nom")||"").slice(0,14)}catch(e){return""}})();
+const svN=n=>{LASTN=n;try{localStorage.setItem("dames-nom",n)}catch(e){}};
+var PID=(()=>{try{let v=localStorage.getItem("dames-pid");if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem("dames-pid",v)}return v}catch(e){return cid}})();
 const oNm=()=>$("otn")?$("otn").value.trim().slice(0,14):"";
+const PRTTL=20000,trVis=()=>!$("tr").classList.contains("hid");
+const SIDLE={s:"idle",i:-1};
+// présence d'un joueur : en ligne ou non, libre / en attente / en match
+function oPe(n){
+  if(n==myN)return{on:true,s:myS.s,i:myS.i};
+  const x=OT&&OT.pr&&OT.pr[n];if(!x)return{on:false,s:"idle",i:-1};
+  return OT.host?{on:Date.now()-x.t<PRTTL,s:x.s,i:x.i}:{on:!!x.on,s:x.s,i:x.i};
+}
+const oSnap=()=>{const o={};((OT&&OT.p)||[]).forEach(n=>{o[n]=oPe(n)});return o};
+const oDot=e=>!e.on?"⚪":e.s=="play"?"🎮":e.s=="wait"?"🟡":"🟢";
+function oPulse(){if(!OT||!hub)return;if(OT.host)oSend();else hub.emit("pr",{name:myN,id:PID,s:myS.s,i:myS.i})}
+function oSet(s,i){myS={s,i};oPulse()}
 function rOS(){
   const b=$("trb");b.textContent="";
-  b.append(el("p","","Tournoi en ligne : chacun joue depuis son téléphone. L’organisateur crée le tournoi et partage le code."));
-  const n=el("input");n.id="otn";n.maxLength=14;n.placeholder="Ton nom";n.value=myN;n.style.cssText="width:100%;margin-bottom:8px";
-  const c=el("input");c.id="otc";c.maxLength=8;c.placeholder="Code du tournoi (pour rejoindre)";c.style.cssText="width:100%;margin-bottom:8px";
-  const r=el("div","svr"),cr=el("button","pri","Créer"),jn=el("button","","Rejoindre");
+  if(INV){const iv=oNote("📩 Tu es invité au tournoi « "+INV+" ». Entre ton nom, puis touche « Rejoindre avec le code ».","#4fc3f7");b.append(iv)}
+  b.append(el("p","","Tournoi en ligne : chacun joue depuis son téléphone (2 à 8 joueurs)."));
+  b.append(el("p","","1. Entre ton nom.  2. Un seul joueur touche « Créer » et partage le code.  3. Les autres entrent ce code et touchent « Rejoindre ». Le tableau s’affiche tout seul, et chacun joue ses matchs dès que son adversaire est disponible. L’organisateur doit garder l’application ouverte."));
+  const n=el("input");n.id="otn";n.maxLength=14;n.placeholder="Ton nom (unique)";n.value=myN||LASTN;n.style.cssText="width:100%;margin-bottom:8px";
+  const c=el("input");c.id="otc";c.maxLength=8;c.placeholder="Code du tournoi (seulement pour rejoindre)";c.value=INV;c.style.cssText="width:100%;margin-bottom:8px";
+  const r=el("div","svr"),cr=el("button","pri","Créer un tournoi"),jn=el("button","","Rejoindre avec le code");
   cr.onclick=oCreate;jn.onclick=oJoin;r.append(cr,jn);
-  const bk=el("button","","← Tournoi sur un seul téléphone");bk.onclick=rT;
+  const bk=el("button","","← Tournoi local (1 téléphone)");bk.onclick=rT;
   b.append(n,c,r,bk);
 }
+var oBusy=false;
+async function oRoom(id,host,spec){
+  try{await ensureR()}catch(e){}
+  if(!window.Peer)throw{type:"no-peerjs"};
+  return mkRoom(id,host,false,spec);
+}
+function oErr(e,what){
+  const t=e&&e.type;
+  if(t=="no-peerjs")return what+" impossible : le module de connexion n’a pas pu se charger. Vérifie internet puis réessaie.";
+  if(t=="peer-unavailable"||t=="unavailable-id")return t=="peer-unavailable"?"Tournoi introuvable : vérifie le code (et que l’organisateur a gardé l’application ouverte).":what+" impossible : code déjà utilisé, réessaie.";
+  if(t=="browser-incompatible")return what+" impossible : ce navigateur ne gère pas les connexions en ligne.";
+  if(["timeout","network","server-error","socket-error","socket-closed","closed","server-full"].includes(t))return what+" impossible : le serveur de mise en relation ne répond pas. Vérifie ta connexion ou réessaie dans un moment.";
+  return what+" impossible"+(t?" ("+t+")":"")+". Vérifie ta connexion.";
+}
 async function oCreate(){
+  if(oBusy)return;
   const name=oNm();if(!name){toast("Entre ton nom");return}
-  const code=rid().slice(0,5);myN=name;toast("Création du tournoi…");
-  try{hub=await mkRoom("dtrn-"+code,true,false)}catch(e){toast("Création impossible : vérifie ta connexion");return}
-  OT={code,host:true,p:[name],m:[],go:false};
-  hub.on("join",m=>{const nm=m.data&&String(m.data.name||"").trim().slice(0,14);if(!nm)return;if(!OT.p.includes(nm)){if(OT.go||OT.p.length>=8)return;OT.p.push(nm)}oSend();rO()});
+  myN=name;svN(name);myS={s:"idle",i:-1};toast("Création du tournoi…");
+  let code="";oBusy=true;
+  for(let k=0;k<3&&!hub;k++){
+    code=rid().slice(0,5);
+    try{hub=await oRoom("dtrn-"+code,true)}catch(e){
+      const t=e&&e.type;
+      if(t=="unavailable-id"||(k<1&&["timeout","network","server-error","socket-error","socket-closed","closed"].includes(t))){toast("Nouvelle tentative…");continue}
+      toast(oErr(e,"Création"));oBusy=false;return;
+    }
+  }
+  oBusy=false;
+  if(!hub){toast("Création impossible : réessaie dans un moment.");return}
+  OT={code,host:true,p:[name],m:[],go:false,ids:{[name]:PID},pr:{}};
+  hub.on("join",m=>{
+    const d=m.data||{},nm=String(d.name||"").trim().slice(0,14),id=String(d.id||"");if(!nm)return;
+    const no=why=>hub.emit("deny",{id,why}),ex=OT.p.find(x=>x.toLowerCase()==nm.toLowerCase()),prev=oSnap();
+    let key=ex;
+    if(ex){if(OT.ids[ex]&&OT.ids[ex]!==id){no("Ce nom est déjà pris : choisis-en un autre.");return}OT.ids[ex]=id}
+    else{
+      if(OT.go){no("Les inscriptions sont closes.");return}
+      if(OT.p.length>=8){no("Tournoi complet (8 joueurs).");return}
+      OT.p.push(nm);OT.ids[nm]=id;key=nm;const k=OT.p.length-1;
+      for(let a=0;a<k;a++)OT.m.push({a,b:k,r:null});
+    }
+    OT.pr[key]={s:"idle",i:-1,t:Date.now()};
+    oSend();oAfter(prev)});
+  hub.on("pr",m=>{
+    const d=m.data||{},n=String(d.name||"").slice(0,14);
+    if(!OT.p.includes(n)||OT.ids[n]!==String(d.id||""))return;
+    const s=["idle","wait","play"].includes(d.s)?d.s:"idle",i=Number.isInteger(d.i)?d.i:-1,old=OT.pr[n],prev=oSnap();
+    OT.pr[n]={s,i,t:Date.now()};
+    if(!old||old.s!=s||old.i!=i||Date.now()-old.t>PRTTL){oSend();oAfter(prev)}});
   hub.on("res",m=>{const d=m.data;if(d)oRes(+d.i,+d.r)});
   hub.on("swap",m=>{const d=m.data;if(d)oSwap(+d.i)});
   rO();
@@ -1067,45 +1126,167 @@ async function oCreate(){
 async function oJoin(){
   const name=oNm(),code=($("otc").value||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
   if(!name||code.length<3){toast("Entre ton nom et le code");return}
-  myN=name;toast("Connexion au tournoi…");
-  try{hub=await mkRoom("dtrn-"+code,false,false,true)}catch(e){toast("Tournoi introuvable ou réseau indisponible");return}
-  OT={code,host:false,p:[],m:[],go:false};
-  hub.on("tstate",m=>{const d=m.data;if(!d||!Array.isArray(d.p)||!Array.isArray(d.m))return;OT.p=d.p.slice(0,8).map(x=>String(x).slice(0,14));OT.m=d.m.slice(0,28).map(x=>({a:x.a|0,b:x.b|0,r:x.r==null?null:+x.r}));OT.go=!!d.go;if(!$("tr").classList.contains("hid")&&tmatch<0)rO()});
-  hub.onPeers(()=>hub.emit("join",{name}));
+  myN=name;svN(name);myS={s:"idle",i:-1};toast("Connexion au tournoi…");
+  if(oBusy)return;oBusy=true;try{hub=await oRoom("dtrn-"+code,false,true)}catch(e){oBusy=false;toast(oErr(e,"Connexion"));return}oBusy=false;INV="";try{if(/^#t-/i.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  OT={code,host:false,p:[],m:[],go:false,pr:{},last:Date.now(),stale:false,seen:false};
+  hub.on("deny",m=>{const d=m.data;if(!d||d.id!==PID)return;toast(String(d.why||"Refusé").slice(0,80));try{hub&&hub.leave()}catch(e){}hub=null;OT=null;rOS()});
+  hub.on("tstate",m=>{
+    const d=m.data;if(!d||!Array.isArray(d.p)||!Array.isArray(d.m))return;
+    const prev=oSnap();
+    OT.p=d.p.slice(0,8).map(x=>String(x).slice(0,14));
+    OT.m=d.m.slice(0,28).map(x=>({a:x.a|0,b:x.b|0,r:x.r==null?null:+x.r}));
+    OT.go=!!d.go;OT.last=Date.now();OT.stale=false;
+    const pr={};OT.p.forEach(n=>{const x=(d.pr&&d.pr[n])||{};pr[n]={s:["idle","wait","play"].includes(x.s)?x.s:"idle",i:Number.isInteger(x.i)?x.i:-1,on:!!x.on}});OT.pr=pr;
+    if(!OT.seen){OT.seen=true;oPulse()}
+    oAfter(prev)});
+  hub.onPeers(()=>hub.emit("join",{name,id:PID}));
+  const h0=hub;
+  setTimeout(()=>{if(OT&&!OT.host&&!OT.seen&&hub===h0){toast("Tournoi introuvable : vérifie le code, et que l’organisateur a gardé l’application ouverte.");try{h0.leave()}catch(e){}hub=null;OT=null;rOS()}},20000);
   rO();
 }
-function oSend(){if(hub&&OT&&OT.host)hub.emit("tstate",{p:OT.p,m:OT.m,go:OT.go})}
-function oSwap(i){const m=OT&&OT.host&&OT.m[i];if(!m||m.r!=null)return;if(tmatch==i){toast("Match en cours : permutation impossible");return}const t=m.a;m.a=m.b;m.b=t;oSend();rO()}
+function oSend(){if(!hub||!OT||!OT.host)return;const pr={};OT.p.forEach(n=>{pr[n]=oPe(n)});hub.emit("tstate",{p:OT.p,m:OT.m,go:OT.go,pr})}
+function oSwap(i){
+  const m=OT&&OT.host&&OT.m[i];if(!m||m.r!=null)return;
+  if(tmatch==i||OT.p.some(n=>{const e=oPe(n);return e.s=="play"&&e.i==i})){toast("Match en cours : permutation impossible");return}
+  const t=m.a;m.a=m.b;m.b=t;oSend();rO()}
 function oRes(i,r){const m=OT&&OT.m[i];if(!m||m.r!=null||![0,.5,1].includes(r))return;m.r=r;oSend();rO()}
+// alertes : adversaire qui arrive, qui t'attend, qui se déconnecte
+function oAlerts(prev){
+  if(!Object.keys(prev).length)return;
+  const my=OT.p.indexOf(myN);if(my<0)return;
+  const where=trVis()?"":" Ouvre ☰ › Tournoi en ligne.";
+  const buzz=()=>{try{snd&&navigator.vibrate&&navigator.vibrate(200)}catch(e){}};
+  for(let i=0;i<OT.m.length;i++){
+    const m=OT.m[i];if(m.r!=null||(m.a!=my&&m.b!=my))continue;
+    const opp=OT.p[m.a==my?m.b:m.a],cur=oPe(opp),old=prev[opp]||{on:false,s:"idle",i:-1};
+    if(cur.on&&cur.s=="wait"&&cur.i==i&&!(old.on&&old.s=="wait"&&old.i==i)&&myS.s!="wait"){toast("🟡 "+opp+" t’attend pour votre match. Touche « Jouer »."+where);buzz();return}
+    if(myS.s=="wait"&&myS.i==i&&old.on&&!cur.on){toast("⚪ "+opp+" s’est déconnecté. Tu peux annuler l’attente et jouer un autre match.");return}
+  }
+  for(let i=0;i<OT.m.length;i++){
+    const m=OT.m[i];if(m.r!=null||(m.a!=my&&m.b!=my)||myS.s=="wait")continue;
+    const opp=OT.p[m.a==my?m.b:m.a],cur=oPe(opp),old=prev[opp]||{on:false};
+    if(cur.on&&!old.on){toast("🟢 "+opp+" est en ligne : tu peux jouer contre lui."+where);return}
+  }
+}
+// lancement automatique quand les deux joueurs d'un match sont prêts
+function oCheck(){
+  if(!OT||tmatch>=0||myS.s!="wait")return;
+  const m=OT.m[myS.i],my=OT.p.indexOf(myN);
+  if(!m||m.r!=null||(m.a!=my&&m.b!=my)){oSet("idle",-1);return}
+  const e=oPe(OT.p[m.a==my?m.b:m.a]);
+  if(e.on&&(e.s=="wait"||e.s=="play")&&e.i==myS.i)oGo(myS.i);
+}
+function oGo(i){
+  const m=OT.m[i],my=OT.p.indexOf(myN),w=m.a==my;
+  oSet("play",i);tmatch=i;hide("tr",true);
+  toast("Match lancé contre "+OT.p[w?m.b:m.a]+". Tu joues les "+(w?"blancs":"noirs")+".");
+  startOn(OT.code+"m"+i,w);
+}
+function oPlay(i){
+  const m=OT&&OT.m[i],my=OT?OT.p.indexOf(myN):-1;
+  if(!m||m.r!=null||(m.a!=my&&m.b!=my))return;
+  const opp=OT.p[m.a==my?m.b:m.a],e=oPe(opp);
+  if(!e.on)toast("⚪ "+opp+" n’est pas connecté. Tu es en attente : le match démarrera quand il sera là et touchera « Jouer ».");
+  else if(e.s=="play")toast(opp+" est déjà en match. Tu es en attente.");
+  else if(!(e.s=="wait"&&e.i==i))toast("⏳ En attente de "+opp+" : il est prévenu.");
+  oSet("wait",i);oCheck();if(tmatch<0)rO();
+}
+function oAfter(prev){
+  if(!OT)return;
+  if(tmatch<0)oAlerts(prev);
+  oCheck();
+  const sg=JSON.stringify([OT.p,OT.m,OT.go,oSnap(),myS,!!OT.stale,!!OT.seen]);
+  if(sg!==OT.sig){OT.sig=sg;if(tmatch<0&&trVis())rO()}
+}
+function oTick(){
+  if(!OT||!hub)return;
+  if(myS.s=="play"&&(tmatch<0||mode!="on"))myS={s:"idle",i:-1};
+  if(OT.host){const prev=oSnap();oSend();oAfter(prev)}
+  else{
+    hub.emit("pr",{name:myN,id:PID,s:myS.s,i:myS.i});
+    const st=Date.now()-OT.last>PRTTL;if(st!=OT.stale){OT.stale=st;if(tmatch<0&&trVis())rO()}
+  }
+}
+setInterval(oTick,5000);
+function oCopy(t,msg){
+  const bad=()=>toast("Copie impossible : touche longuement le lien dans la case pour le copier.");
+  const fb=()=>{try{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();const r=document.execCommand("copy");a.remove();r?toast(msg):bad()}catch(e){bad()}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast(msg)).catch(fb);else fb();
+}
+function oInvite(b){
+  const code=OT.code,link=location.href.split("#")[0]+"#t-"+code;
+  const local=location.protocol=="file:"||/^(localhost|127\.|10\.|192\.168\.)/.test(location.hostname);
+  const txt=local?"Rejoins mon tournoi de dames : ouvre le jeu, touche ☰ puis « Tournoi en ligne », entre ton nom et le code "+code:"Rejoins mon tournoi de dames : "+link+" (code : "+code+")";
+  const w=el("div");
+  b.append(el("p","","Invite les autres joueurs : envoie-leur ce lien. Ils entrent juste leur nom pour s’inscrire."));
+  const i=el("input");i.readOnly=true;i.value=link;i.style.cssText="width:100%;margin-bottom:8px";i.onfocus=()=>i.select();
+  const r=el("div","svr"),cp=el("button","pri","📋 Copier le lien");cp.onclick=()=>oCopy(txt,"Lien copié : colle-le dans WhatsApp ou un message.");r.append(cp);
+  if(navigator.share){const sh=el("button","","📤 Partager");sh.onclick=()=>navigator.share({text:txt}).catch(()=>{});r.append(sh)}
+  b.append(i,r);
+  if(local)b.append(oNote("⚠️ Ce jeu est ouvert en local ("+(location.protocol=="file:"?"fichier":location.hostname)+") : le lien ne s’ouvrira pas chez les autres. Héberge le fichier en ligne, ou envoie seulement le code « "+code+" » (texte copié ci-dessus).","#e8b43c"));
+}
+function oNote(t,c){const d=el("div","",t);d.style.cssText="padding:10px 12px;border-radius:10px;margin:8px 0;border:1px solid "+c+";background:rgba(255,255,255,.05);line-height:1.35";return d}
+function oBanner(my){
+  const G="#3ddc84",Y="#e8b43c",R="#d9654a",B="#4fc3f7";
+  if(!OT.host&&OT.stale)return oNote("⚠️ Plus de nouvelles de l’organisateur. Vérifie ta connexion : il doit garder l’application ouverte.",R);
+  if(!OT.host&&!OT.seen)return oNote("Connexion à l’organisateur…",B);
+  if(my<0)return oNote("Ton nom n’est pas dans le tournoi.",R);
+  if(OT.p.length<2)return oNote("Tu es seul pour l’instant. Partage le code « "+OT.code+" » : le tableau se remplit au fur et à mesure que les joueurs se connectent.",B);
+  if(myS.s=="wait"&&OT.m[myS.i]){
+    const m=OT.m[myS.i],opp=OT.p[m.a==my?m.b:m.a],d=oNote("⏳ En attente de "+opp+(oPe(opp).on?"":" (hors ligne)")+". Ton match démarrera tout seul dès qu’il touchera « Jouer ». Tu peux annuler et jouer un autre match.",Y);
+    const x=el("button","","Annuler l’attente");x.style.marginTop="8px";x.onclick=()=>{oSet("idle",-1);rO()};d.append(el("br"),x);return d;
+  }
+  const mine=[];OT.m.forEach((m,i)=>{if(m.r==null&&(m.a==my||m.b==my))mine.push({i,opp:OT.p[m.a==my?m.b:m.a]})});
+  if(!mine.length)return oNote(OT.m.length?"✅ Tu as joué tous tes matchs pour l’instant."+(OT.go?" Attends la fin des autres matchs.":" D’autres joueurs peuvent encore arriver : tu seras prévenu."):"Aucun match pour l’instant.",G);
+  const w=mine.filter(x=>{const e=oPe(x.opp);return e.on&&e.s=="wait"&&e.i==x.i});
+  if(w.length)return oNote("🟡 "+w.map(x=>x.opp).join(", ")+" t’attend : touche « Jouer » sur son match pour commencer tout de suite.",Y);
+  const r=mine.filter(x=>oPe(x.opp).on&&oPe(x.opp).s!="play");
+  if(r.length)return oNote("🟢 Adversaire(s) disponible(s) : "+r.map(x=>x.opp).join(", ")+". Touche « Jouer » sur l’un de ces matchs.",G);
+  return oNote("🔴 Aucun adversaire disponible pour le moment. Tu peux toucher « Attendre » sur un match, ou fermer cette fenêtre : tu seras prévenu dès qu’un adversaire se connecte.",R);
+}
 function rO(){
   if(!OT){rOS();return}
   const b=$("trb");b.textContent="";
+  const my=OT.p.indexOf(myN),done=OT.m.length>0&&OT.m.every(m=>m.r!=null);
   b.append(el("p","","🌐 Tournoi en ligne · code : "+OT.code+(OT.host?" (à partager)":"")+" · Toi : "+myN));
-  if(!OT.go){
-    b.append(el("p","","Joueurs ("+OT.p.length+"/8) : "+(OT.p.join(", ")||"connexion…")));
-    if(OT.host){const go=el("button","pri","Lancer le tournoi");go.onclick=()=>{if(OT.p.length<3){toast("Il faut au moins 3 joueurs");return}OT.m=[];for(let a=0;a<OT.p.length;a++)for(let c=a+1;c<OT.p.length;c++)OT.m.push({a,b:c,r:null});OT.go=true;oSend();rO()};b.append(go)}
-    else b.append(el("p","","En attente du lancement par l’organisateur…"));
-  }else{
-    const S=OT.p.map(()=>[0,0,0,0]);
-    OT.m.forEach(m=>{if(m.r==null||!S[m.a]||!S[m.b])return;const A=S[m.a],C=S[m.b];if(m.r==1){A[0]+=3;A[1]++;C[3]++}else if(m.r==0){C[0]+=3;C[1]++;A[3]++}else{A[0]++;C[0]++;A[2]++;C[2]++}});
-    const rk=OT.p.map((n,i)=>({n,s:S[i]})).sort((x,y)=>y.s[0]-x.s[0]||y.s[1]-x.s[1]);
-    if(OT.m.every(m=>m.r!=null))b.append(el("p","","🏆 Champion : "+rk[0].n));
-    const t=el("table");t.style.cssText="width:100%;border-collapse:collapse;margin-bottom:10px";
-    const h=t.insertRow();["#","Joueur","Pts","V","N","D"].forEach(v=>h.appendChild(el("th","",v)));
-    rk.forEach((x,i)=>{const r=t.insertRow();[i+1,x.n,x.s[0],x.s[1],x.s[2],x.s[3]].forEach((v,j)=>{const c=r.insertCell();c.textContent=v;if(j==1)c.style.textAlign="left"})});
-    b.append(t,el("p","","Pour jouer un match, les deux joueurs touchent « Jouer » en même temps."));
-    const my=OT.p.indexOf(myN);
-    OT.m.forEach((m,i)=>{
-      const r=el("div","svr");
-      r.append(el("span","",OT.p[m.a]+" (blancs) contre "+OT.p[m.b]+(m.r==null?"":m.r==1?" · "+OT.p[m.a]+" gagne":m.r==0?" · "+OT.p[m.b]+" gagne":" · nulle")));
-      if(m.r==null&&(OT.host||m.a==my||m.b==my)){const w=el("button","","⇄");w.title=w.ariaLabel="Permuter les noms (blancs/noirs)";w.onclick=()=>{if(tmatch==i)return;OT.host?oSwap(i):hub&&hub.emit("swap",{i})};r.append(w)}
-      if(m.r==null&&(m.a==my||m.b==my)){const g=el("button","pri","Jouer");g.onclick=()=>{tmatch=i;hide("tr",true);startOn(OT.code+"m"+i,m.a==my)};r.append(g)}
-      b.append(r);
-    });
+  oInvite(b);
+  b.append(oBanner(my));
+  const S=OT.p.map(()=>[0,0,0,0]);
+  OT.m.forEach(m=>{if(m.r==null||!S[m.a]||!S[m.b])return;const A=S[m.a],C=S[m.b];if(m.r==1){A[0]+=3;A[1]++;C[3]++}else if(m.r==0){C[0]+=3;C[1]++;A[3]++}else{A[0]++;C[0]++;A[2]++;C[2]++}});
+  const rk=OT.p.map((n,i)=>({n,s:S[i]})).sort((x,y)=>y.s[0]-x.s[0]||y.s[1]-x.s[1]);
+  if(done&&OT.go)b.append(el("p","","🏆 Champion : "+rk[0].n));
+  else b.append(el("p","","Inscriptions "+(OT.go?"closes":"ouvertes ("+OT.p.length+"/8)")+(OT.go?". Le champion sera désigné à la fin de tous les matchs.":" : le champion sera désigné après la clôture et la fin de tous les matchs.")));
+  const t=el("table");t.style.cssText="width:100%;border-collapse:collapse;margin-bottom:6px";
+  const h=t.insertRow();["#","Joueur","Pts","V","N","D"].forEach(v=>h.appendChild(el("th","",v)));
+  rk.forEach((x,i)=>{const r=t.insertRow();[i+1,oDot(oPe(x.n))+" "+x.n+(x.n==myN?" (toi)":""),x.s[0],x.s[1],x.s[2],x.s[3]].forEach((v,j)=>{const c=r.insertCell();c.textContent=v;if(j==1)c.style.textAlign="left"})});
+  b.append(t,el("p","","🟢 libre · 🟡 attend un adversaire · 🎮 en match · ⚪ hors ligne. Victoire 3 points, nulle 1 point."));
+  b.append(el("p","","Un match démarre quand les deux joueurs ont touché « Jouer », à l’heure de leur choix : pas besoin d’être tous connectés en même temps. Le joueur nommé en premier a les blancs."));
+  OT.m.forEach((m,i)=>{
+    const r=el("div","svr"),A=OT.p[m.a],B=OT.p[m.b],pa=oPe(A),pb=oPe(B);
+    let st;
+    if(m.r!=null)st=m.r==1?A+" gagne":m.r==0?B+" gagne":"nulle";
+    else if((pa.s=="play"&&pa.i==i)||(pb.s=="play"&&pb.i==i))st="🎮 en cours";
+    else if(pa.on&&pa.s=="wait"&&pa.i==i)st="🟡 "+A+" attend";
+    else if(pb.on&&pb.s=="wait"&&pb.i==i)st="🟡 "+B+" attend";
+    else if(pa.on&&pb.on)st="🟢 les deux sont en ligne";
+    else st="⚪ "+[pa.on?"":A,pb.on?"":B].filter(Boolean).join(" et ")+" pas connecté";
+    r.append(el("span","",A+" (blancs) contre "+B+" (noirs) · "+st));
+    if(m.r==null&&(OT.host||m.a==my||m.b==my)){const w=el("button","","⇄");w.title=w.ariaLabel="Permuter les noms (blancs/noirs)";w.onclick=()=>{if(tmatch==i)return;OT.host?oSwap(i):hub&&hub.emit("swap",{i})};r.append(w)}
+    if(m.r==null&&(m.a==my||m.b==my)){
+      const opp=m.a==my?pb:pa,waiting=myS.s=="wait"&&myS.i==i;
+      const g=el("button",waiting?"":"pri",waiting?"En attente…":opp.on&&opp.s=="wait"&&opp.i==i?"Jouer maintenant":opp.on?"Jouer":"Attendre");
+      g.disabled=waiting;g.onclick=()=>oPlay(i);r.append(g);
+    }
+    b.append(r);
+  });
+  if(OT.host&&!OT.go){
+    const lk=el("button","","🔒 Clôturer les inscriptions");
+    lk.onclick=()=>{if(OT.p.length<2){toast("Il faut au moins 2 joueurs");return}if(!confirm("Plus aucun nouveau joueur ne pourra rejoindre. Clôturer les inscriptions ?"))return;OT.go=true;oSend();rO()};b.append(lk);
   }
-  const q=el("button","","Quitter le tournoi");q.onclick=()=>{try{hub&&hub.leave()}catch(e){}hub=null;OT=null;tmatch=-1;rOS()};b.append(q);
+  const q=el("button","","Quitter le tournoi");q.onclick=()=>{if(!confirm(OT.host?"Tu es l’organisateur : quitter ferme le tournoi pour tout le monde. Quitter ?":"Quitter le tournoi ? Tu pourras le rejoindre avec le même code et le même nom."))return;try{hub&&hub.leave()}catch(e){}hub=null;OT=null;tmatch=-1;myS={s:"idle",i:-1};rOS()};b.append(q);
 }
 
+(()=>{const m=/^#t-([a-z0-9]{3,8})$/i.exec(location.hash);if(!m)return;INV=m[1].toLowerCase();rOS();hide("tr",false);setTimeout(()=>{const n=$("otn");if(n)n.focus()},300)})();
 $("fl2").onclick=()=>$("fl").click();
 </script>
 </body>
