@@ -1076,6 +1076,15 @@ function oPulse(){if(!OT||!hub)return;if(OT.host)oSend();else hub.emit("pr",{nam
 function oSet(s,i){myS={s,i};oPulse()}
 function rOS(){
   const b=$("trb");b.textContent="";
+  if(INV){
+    // lien d'invitation : on peut seulement rejoindre ce tournoi, pas en créer un autre
+    b.append(oNote("📩 Tu es invité au tournoi « "+INV+" ». Entre ton nom, puis touche « Rejoindre le tournoi ».","#4fc3f7"));
+    const n=el("input");n.id="otn";n.maxLength=14;n.placeholder="Ton nom (unique)";n.value=myN||LASTN;n.style.cssText="width:100%;margin-bottom:8px";
+    n.onkeydown=e=>{if(e.key=="Enter")oJoin()};
+    const jn=el("button","pri","Rejoindre le tournoi");jn.onclick=oJoin;
+    b.append(n,jn,el("p","","Le tableau s’affiche dès que tu es inscrit. Tu joues tes matchs dès que ton adversaire est disponible : pas besoin d’être tous connectés en même temps."));
+    return;
+  }
   if(INV){const iv=oNote("📩 Tu es invité au tournoi « "+INV+" ». Entre ton nom, puis touche « Rejoindre avec le code ».","#4fc3f7");b.append(iv)}
   b.append(el("p","","Tournoi en ligne : chacun joue depuis son téléphone (2 à 8 joueurs)."));
   b.append(el("p","","1. Entre ton nom.  2. Un seul joueur touche « Créer » et partage le code.  3. Les autres entrent ce code et touchent « Rejoindre ». Le tableau s’affiche tout seul, et chacun joue ses matchs dès que son adversaire est disponible. L’organisateur doit garder l’application ouverte."));
@@ -1101,6 +1110,7 @@ function oErr(e,what){
   return what+" impossible"+(t?" ("+t+")":"")+". Vérifie ta connexion.";
 }
 async function oCreate(){
+  if(INV){toast("Ce lien permet seulement de rejoindre le tournoi.");return}
   if(oBusy)return;
   const name=oNm();if(!name){toast("Entre ton nom");return}
   myN=name;svN(name);myS={s:"idle",i:-1};toast("Création du tournoi…");
@@ -1140,10 +1150,10 @@ async function oCreate(){
   rO();
 }
 async function oJoin(){
-  const name=oNm(),code=($("otc").value||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
+  const name=oNm(),code=(INV||($("otc")?$("otc").value:"")||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
   if(!name||code.length<3){toast("Entre ton nom et le code");return}
   myN=name;svN(name);myS={s:"idle",i:-1};toast("Connexion au tournoi…");
-  if(oBusy)return;oBusy=true;try{hub=await oRoom("dtrn-"+code,false,true)}catch(e){oBusy=false;toast(oErr(e,"Connexion"));return}oBusy=false;INV="";try{if(/^#t-/i.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(oBusy)return;oBusy=true;try{hub=await oRoom("dtrn-"+code,false,true)}catch(e){oBusy=false;toast(oErr(e,"Connexion"));return}oBusy=false;
   OT={code,host:false,p:[],m:[],go:false,pr:{},last:Date.now(),stale:false,seen:false};
   hub.on("deny",m=>{const d=m.data;if(!d||d.id!==PID)return;toast(String(d.why||"Refusé").slice(0,80));try{hub&&hub.leave()}catch(e){}hub=null;OT=null;rOS()});
   hub.on("tstate",m=>{
