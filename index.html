@@ -1017,7 +1017,6 @@ function rT(){
     go.onclick=()=>{if(tp.length<3){toast("Il faut au moins 3 joueurs");return}const m=[];for(let a=0;a<tp.length;a++)for(let c=a+1;c<tp.length;c++)m.push({a,b:c,r:null});TRN={p:tp.slice(),m};svT();rT()};
     r.append(add,go);b.append(i,r);return;
   }
-  if(LR)b.append(oNote("🏁 Match terminé : "+LR+". Classement mis à jour ci-dessous.","#e8b43c"));
   const S=TRN.p.map(()=>[0,0,0,0]);
   TRN.m.forEach(m=>{if(m.r==null)return;const A=S[m.a],C=S[m.b];if(m.r==1){A[0]+=3;A[1]++;C[3]++}else if(m.r==0){C[0]+=3;C[1]++;A[3]++}else{A[0]++;C[0]++;A[2]++;C[2]++}});
   const rk=TRN.p.map((n,i)=>({n,s:S[i]})).sort((x,y)=>y.s[0]-x.s[0]||y.s[1]-x.s[1]),done=TRN.m.every(m=>m.r!=null);
@@ -1025,6 +1024,13 @@ function rT(){
   const t=el("table");t.style.cssText="width:100%;border-collapse:collapse;margin-bottom:10px";
   const h=t.insertRow();["#","Joueur","Pts","V","N","D"].forEach(v=>h.appendChild(el("th","",v)));
   rk.forEach((x,i)=>{const r=t.insertRow();[i+1,x.n,x.s[0],x.s[1],x.s[2],x.s[3]].forEach((v,j)=>{const c=r.insertCell();c.textContent=v;if(j==1)c.style.textAlign="left"})});
+  if(LR){
+    b.textContent="";
+    b.append(oNote("🏁 "+LR,"#e8b43c"));
+    if(done)b.append(el("p","","🏆 Champion : "+rk[0].n));
+    const full=el("button","","Voir tous les matchs");full.onclick=()=>{LR="";rT()};
+    b.append(el("h3","","Classement"),t,full);return;
+  }
   b.append(t,el("p","","Victoire 3 points, nulle 1 point."));
   TRN.m.forEach((m,i)=>{
     const r=el("div","svr");
@@ -1328,7 +1334,14 @@ function rO(){
   else b.append(el("p","","Inscriptions "+(OT.go?"closes":"ouvertes ("+OT.p.length+"/8)")+(OT.go?". Le champion sera désigné à la fin de tous les matchs.":" : le champion sera désigné après la clôture et la fin de tous les matchs.")));
   const t=el("table");t.style.cssText="width:100%;border-collapse:collapse;margin-bottom:6px";
   const h=t.insertRow();["#","Joueur","Pts","V","N","D"].forEach(v=>h.appendChild(el("th","",v)));
-  rk.forEach((x,i)=>{const r=t.insertRow();[i+1,oDot(oPe(x.n))+" "+x.n+(x.n==myN?" (toi)":""),x.s[0],x.s[1],x.s[2],x.s[3]].forEach((v,j)=>{const c=r.insertCell();c.textContent=v;if(j==1)c.style.textAlign="left"})});
+  rk.forEach((x,i)=>{const r=t.insertRow();[i+1,(LR?"":oDot(oPe(x.n))+" ")+x.n+(x.n==myN?" (toi)":""),x.s[0],x.s[1],x.s[2],x.s[3]].forEach((v,j)=>{const c=r.insertCell();c.textContent=v;if(j==1)c.style.textAlign="left"})});
+  if(LR){
+    b.textContent="";
+    b.append(oNote("🏁 "+LR,"#e8b43c"));
+    if(done&&OT.go)b.append(el("p","","🏆 Champion : "+rk[0].n));
+    const full=el("button","","Voir le tournoi complet");full.onclick=()=>{LR="";rO()};
+    b.append(el("h3","","Classement"),t,full);return;
+  }
   b.append(t,el("p","","🟢 libre · 🟡 attend un adversaire · 🎮 en match · ⚪ hors ligne. Victoire 3 points, nulle 1 point."));
   b.append(el("p","","Un match démarre quand les deux joueurs ont touché « Jouer », à l’heure de leur choix : pas besoin d’être tous connectés en même temps. Le joueur nommé en premier a les blancs."));
   OT.m.forEach((m,i)=>{
