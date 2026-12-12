@@ -161,13 +161,17 @@ html[data-pt="3"] .b{background:radial-gradient(circle at 35% 28%,#ffd1f4,#e11d9
 #tr table td,#tr table th{padding:4px 6px;text-align:center;border-bottom:1px solid var(--line)}
 #tr p{margin:0 0 8px;color:var(--muted)}
 #cl{max-height:110px;overflow:auto;font-size:.88rem;margin-bottom:6px;text-align:left}#cl p{margin:2px 0}
+html.fp main>*{order:4}
+html.fp main>header,html.fp #ios{order:0}
+html.fp #pb{order:1}html.fp #bd{order:2}html.fp #pt{order:3}
+html.fp #pt{grid-area:player2}html.fp #pb{grid-area:player1}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div class="brand"><i class="logo" aria-hidden="true"></i><h1>Jeu de dames<small>Plateau 10×10, prise obligatoire</small></h1></div>
-<div style="display:flex;gap:8px;align-items:center"><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button><div class="mnu" id="ex"><button id="mt" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="mm">☰</button><div id="mm" class="hid" role="group" aria-label="Options"><button id="p2">2 joueurs</button><button id="v3b" aria-pressed="false">Vue 3D</button><button id="fl">⟲ Retourner</button><button id="tz" aria-pressed="false">A+ Grand</button><button id="am" aria-pressed="true">Auto-connexion : oui</button><button id="th">🎨 Thème : Bois</button><button id="pth">⚪ Pions : Classique</button><button id="sg">📤 Partager</button><button id="sav">💾 Enregistrer la partie</button><button id="lst">📂 Parties enregistrées</button><button id="trn">🏆 Tournoi entre amis</button><button id="rl">Règles</button></div></div></div>
+<div style="display:flex;gap:8px;align-items:center"><button id="fl2" aria-label="Retourner le plateau">⟲</button><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button><div class="mnu" id="ex"><button id="mt" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="mm">☰</button><div id="mm" class="hid" role="group" aria-label="Options"><button id="p2">2 joueurs</button><button id="v3b" aria-pressed="false">Vue 3D</button><button id="fl">⟲ Retourner</button><button id="tz" aria-pressed="false">A+ Grand</button><button id="am" aria-pressed="true">Auto-connexion : oui</button><button id="th">🎨 Thème : Bois</button><button id="pth">⚪ Pions : Classique</button><button id="sg">📤 Partager</button><button id="sav">💾 Enregistrer la partie</button><button id="lst">📂 Parties enregistrées</button><button id="trn">🏆 Tournoi entre amis</button><button id="rl">Règles</button></div></div></div>
 </header>
 <p id="ios" class="hid">Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
 <div class="pl" id="pt"><i class="pc mini b" id="ti"></i><b id="tn">Ordinateur</b><i class="led" aria-hidden="true"></i><span id="cb"></span></div>
@@ -670,7 +674,7 @@ $("cd").onkeydown=e=>{if(e.key=="Enter")$("jn").click()};
 mkW();
 if(!load())init();
 setCl();setSnd();
-function mkRoom(id,host,single){
+function mkRoom(id,host,single,spec){
   return new Promise((res,rej)=>{
     let peer;
     try{peer=host?new Peer(id,CFG):new Peer(undefined,CFG)}catch(e){rej(e);return}
@@ -700,7 +704,7 @@ function mkRoom(id,host,single){
       if(host||dead||peer.destroyed||(conn&&conn.open))return;
       if(!sigOk||peer.disconnected){again(2000);return}
       if(conn){const o=conn;conn=null;try{o.close()}catch(e){}}
-      let c=null;try{c=peer.connect(id,SPEC?{reliable:true,metadata:{spec:1}}:{reliable:true})}catch(e){}
+      let c=null;try{c=peer.connect(id,(spec||SPEC)?{reliable:true,metadata:{spec:1}}:{reliable:true})}catch(e){}
       if(c)setup(c);
       again(12000);
     };
@@ -734,8 +738,8 @@ function mkRoom(id,host,single){
       if(host&&c.metadata&&c.metadata.spec){
         if(specs.length>=8){c.on("open",()=>{try{c.close()}catch(e){}});return}
         specs.push(c);
-        c.on("open",()=>{toast("👁 Un spectateur a rejoint");if(h.hello)h.hello({isMe:false,data:{}})});
-        c.on("data",m=>{if(m&&(m.t=="hello"||m.t=="chat")&&h[m.t])h[m.t]({isMe:false,data:m.d})});
+        c.on("open",()=>{toast("👁 Nouvelle connexion");if(h.hello)h.hello({isMe:false,data:{}})});
+        c.on("data",m=>{if(m&&["hello","chat","join","res"].includes(m.t)&&h[m.t])h[m.t]({isMe:false,data:m.d})});
         c.on("close",()=>{specs=specs.filter(x=>x!==c)});c.on("error",()=>{specs=specs.filter(x=>x!==c)});
         return}
       if(single&&conn&&conn.open){c.on("open",()=>{try{c.close()}catch(e){}});return}setup(c)});
@@ -990,6 +994,7 @@ const svT=()=>{try{TRN?localStorage.setItem(TK,JSON.stringify(TRN)):localStorage
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function rT(){
   const b=$("trb");b.textContent="";
+  const ob=el("button","","🌐 Tournoi en ligne");ob.style.marginBottom="10px";ob.onclick=()=>{OT?rO():rOS()};b.append(ob);
   if(!TRN){
     b.append(el("p","",tp.length?"Joueurs : "+tp.join(", "):"Ajoute de 3 à 8 joueurs : chacun affronte tous les autres."));
     const i=el("input");i.maxLength=14;i.placeholder="Nom du joueur";i.style.cssText="width:100%;margin-bottom:8px";
@@ -1015,17 +1020,90 @@ function rT(){
   });
   const rs=el("button","","Nouveau tournoi");rs.onclick=()=>{if(confirm("Effacer ce tournoi ?")){TRN=null;tp=[];svT();rT()}};b.append(rs);
 }
-$("trn").onclick=()=>{rT();hide("tr",false)};$("trx").onclick=()=>hide("tr",true);
+$("trn").onclick=()=>{OT?rO():rT();hide("tr",false)};$("trx").onclick=()=>hide("tr",true);
 const _ex=extra;
 extra=function(){
   _ex();
+  document.documentElement.classList.toggle("fp",!!flip);
   document.querySelectorAll("#qm button[data-q]").forEach(b=>b.classList.toggle("hid",SPEC));
   if(SPEC&&st.firstChild){st.firstChild.textContent=over?msg:"👁 Spectateur · Au tour des "+(turn==1?"blancs":"noirs");$("bn").textContent="Noirs";$("tn").textContent="Blancs"}
+  if(mode=="on"&&tmatch>=0&&OT&&OT.m[tmatch]){
+    const m=OT.m[tmatch],ia=OT.p[m.a]==myN;$("bn").textContent=myN;$("tn").textContent=OT.p[ia?m.b:m.a]||"Adversaire";
+    if(over){
+      const r=/^Victoire/.test(msg)?(ia?1:0):/^Défaite/.test(msg)?(ia?0:1):.5,k=tmatch;tmatch=-1;
+      if(OT.host)oRes(k,r);else if(hub)hub.emit("res",{i:k,r});
+      setTimeout(()=>{hide("end",true);rO();hide("tr",false)},2000);
+    }
+  }
   if(mode=="2p"&&tcur>=0&&TRN&&TRN.m[tcur]){
     const m=TRN.m[tcur];$("bn").textContent=TRN.p[m.a]+" (blancs)";$("tn").textContent=TRN.p[m.b]+" (noirs)";
     if(over){m.r=/blancs gagnent/.test(msg)?1:/noirs gagnent/.test(msg)?0:.5;svT();tcur=-1;setTimeout(()=>{hide("end",true);rT();hide("tr",false)},1500)}
   }
 };
+
+// --- tournoi en ligne ---
+var OT=null,hub=null,tmatch=-1,myN="";
+const oNm=()=>$("otn")?$("otn").value.trim().slice(0,14):"";
+function rOS(){
+  const b=$("trb");b.textContent="";
+  b.append(el("p","","Tournoi en ligne : chacun joue depuis son téléphone. L’organisateur crée le tournoi et partage le code."));
+  const n=el("input");n.id="otn";n.maxLength=14;n.placeholder="Ton nom";n.value=myN;n.style.cssText="width:100%;margin-bottom:8px";
+  const c=el("input");c.id="otc";c.maxLength=8;c.placeholder="Code du tournoi (pour rejoindre)";c.style.cssText="width:100%;margin-bottom:8px";
+  const r=el("div","svr"),cr=el("button","pri","Créer"),jn=el("button","","Rejoindre");
+  cr.onclick=oCreate;jn.onclick=oJoin;r.append(cr,jn);
+  const bk=el("button","","← Tournoi sur un seul téléphone");bk.onclick=rT;
+  b.append(n,c,r,bk);
+}
+async function oCreate(){
+  const name=oNm();if(!name){toast("Entre ton nom");return}
+  const code=rid().slice(0,5);myN=name;toast("Création du tournoi…");
+  try{hub=await mkRoom("dtrn-"+code,true,false)}catch(e){toast("Création impossible : vérifie ta connexion");return}
+  OT={code,host:true,p:[name],m:[],go:false};
+  hub.on("join",m=>{const nm=m.data&&String(m.data.name||"").trim().slice(0,14);if(!nm)return;if(!OT.p.includes(nm)){if(OT.go||OT.p.length>=8)return;OT.p.push(nm)}oSend();rO()});
+  hub.on("res",m=>{const d=m.data;if(d)oRes(+d.i,+d.r)});
+  rO();
+}
+async function oJoin(){
+  const name=oNm(),code=($("otc").value||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(!name||code.length<3){toast("Entre ton nom et le code");return}
+  myN=name;toast("Connexion au tournoi…");
+  try{hub=await mkRoom("dtrn-"+code,false,false,true)}catch(e){toast("Tournoi introuvable ou réseau indisponible");return}
+  OT={code,host:false,p:[],m:[],go:false};
+  hub.on("tstate",m=>{const d=m.data;if(!d||!Array.isArray(d.p)||!Array.isArray(d.m))return;OT.p=d.p.slice(0,8).map(x=>String(x).slice(0,14));OT.m=d.m.slice(0,28).map(x=>({a:x.a|0,b:x.b|0,r:x.r==null?null:+x.r}));OT.go=!!d.go;if(!$("tr").classList.contains("hid")&&tmatch<0)rO()});
+  hub.onPeers(()=>hub.emit("join",{name}));
+  rO();
+}
+function oSend(){if(hub&&OT&&OT.host)hub.emit("tstate",{p:OT.p,m:OT.m,go:OT.go})}
+function oRes(i,r){const m=OT&&OT.m[i];if(!m||m.r!=null||![0,.5,1].includes(r))return;m.r=r;oSend();rO()}
+function rO(){
+  if(!OT){rOS();return}
+  const b=$("trb");b.textContent="";
+  b.append(el("p","","🌐 Tournoi en ligne · code : "+OT.code+(OT.host?" (à partager)":"")+" · Toi : "+myN));
+  if(!OT.go){
+    b.append(el("p","","Joueurs ("+OT.p.length+"/8) : "+(OT.p.join(", ")||"connexion…")));
+    if(OT.host){const go=el("button","pri","Lancer le tournoi");go.onclick=()=>{if(OT.p.length<3){toast("Il faut au moins 3 joueurs");return}OT.m=[];for(let a=0;a<OT.p.length;a++)for(let c=a+1;c<OT.p.length;c++)OT.m.push({a,b:c,r:null});OT.go=true;oSend();rO()};b.append(go)}
+    else b.append(el("p","","En attente du lancement par l’organisateur…"));
+  }else{
+    const S=OT.p.map(()=>[0,0,0,0]);
+    OT.m.forEach(m=>{if(m.r==null||!S[m.a]||!S[m.b])return;const A=S[m.a],C=S[m.b];if(m.r==1){A[0]+=3;A[1]++;C[3]++}else if(m.r==0){C[0]+=3;C[1]++;A[3]++}else{A[0]++;C[0]++;A[2]++;C[2]++}});
+    const rk=OT.p.map((n,i)=>({n,s:S[i]})).sort((x,y)=>y.s[0]-x.s[0]||y.s[1]-x.s[1]);
+    if(OT.m.every(m=>m.r!=null))b.append(el("p","","🏆 Champion : "+rk[0].n));
+    const t=el("table");t.style.cssText="width:100%;border-collapse:collapse;margin-bottom:10px";
+    const h=t.insertRow();["#","Joueur","Pts","V","N","D"].forEach(v=>h.appendChild(el("th","",v)));
+    rk.forEach((x,i)=>{const r=t.insertRow();[i+1,x.n,x.s[0],x.s[1],x.s[2],x.s[3]].forEach((v,j)=>{const c=r.insertCell();c.textContent=v;if(j==1)c.style.textAlign="left"})});
+    b.append(t,el("p","","Pour jouer un match, les deux joueurs touchent « Jouer » en même temps."));
+    const my=OT.p.indexOf(myN);
+    OT.m.forEach((m,i)=>{
+      const r=el("div","svr");
+      r.append(el("span","",OT.p[m.a]+" (blancs) contre "+OT.p[m.b]+(m.r==null?"":m.r==1?" · "+OT.p[m.a]+" gagne":m.r==0?" · "+OT.p[m.b]+" gagne":" · nulle")));
+      if(m.r==null&&(m.a==my||m.b==my)){const g=el("button","pri","Jouer");g.onclick=()=>{tmatch=i;hide("tr",true);startOn(OT.code+"m"+i,m.a==my)};r.append(g)}
+      b.append(r);
+    });
+  }
+  const q=el("button","","Quitter le tournoi");q.onclick=()=>{try{hub&&hub.leave()}catch(e){}hub=null;OT=null;tmatch=-1;rOS()};b.append(q);
+}
+
+$("fl2").onclick=()=>$("fl").click();
 </script>
 </body>
 </html>
