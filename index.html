@@ -81,7 +81,12 @@ input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var
 .hid{display:none!important}
 #bd{transition:transform .35s}
 #bd.v3{transform:perspective(900px) rotateX(36deg) scale(.97);transform-origin:50% 55%;margin:-3% 0 -11%;box-shadow:0 0 0 2px #2b1a0d,0 26px 30px -6px rgba(0,0,0,.6)}
-#bd.v3 .pc{box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 5px 0 rgba(0,0,0,.4),0 9px 8px rgba(0,0,0,.5)}
+#bd.v3 .pc{--e:0 2px 0 rgba(0,0,0,.55),0 4px 0 rgba(0,0,0,.45),0 6px 0 rgba(0,0,0,.4),0 8px 0 rgba(0,0,0,.35),0 15px 10px rgba(0,0,0,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.4),inset 0 -3px 4px rgba(0,0,0,.28),var(--e)}
+#bd.v3 .pc.can{box-shadow:inset 0 2px 2px rgba(255,255,255,.4),var(--e),0 0 0 3px var(--gold)}
+#bd.v3 .pc.k{box-shadow:inset 0 2px 2px rgba(255,255,255,.4),var(--e),0 0 14px 3px rgba(232,180,60,.6)}
+#pgm{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,12,16,.72);z-index:10;padding:16px;overflow:auto}
+#pgm>div{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:20px;max-width:420px;width:100%}
+#pgm h2{margin:0 0 8px;font:700 1.3rem "Iowan Old Style",Georgia,serif}#pgm h3{margin:14px 0 6px;font-size:1rem}#pgm p{margin:0 0 6px}#pgm button{margin-top:12px;width:100%}
 @media (prefers-reduced-motion:reduce){#bd{transition:none}}
 .mnu{position:relative;flex:none}.bar #n{grid-column:1/-1}
 #mm{position:absolute;right:0;min-width:220px;top:calc(100% + 6px);z-index:4;display:grid;gap:4px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
@@ -171,7 +176,7 @@ html.fp #pt{grid-area:player2}html.fp #pb{grid-area:player1}
 <main>
 <header>
 <div class="brand"><i class="logo" aria-hidden="true"></i><h1>Jeu de dames<small>Plateau 10×10, prise obligatoire</small></h1></div>
-<div style="display:flex;gap:8px;align-items:center"><button id="fl2" aria-label="Retourner le plateau">⟲</button><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button><div class="mnu" id="ex"><button id="mt" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="mm">☰</button><div id="mm" class="hid" role="group" aria-label="Options"><button id="p2">2 joueurs</button><button id="v3b" aria-pressed="false">Vue 3D</button><button id="fl">⟲ Retourner</button><button id="tz" aria-pressed="false">A+ Grand</button><button id="am" aria-pressed="true">Auto-connexion : oui</button><button id="th">🎨 Thème : Bois</button><button id="pth">⚪ Pions : Classique</button><button id="sg">📤 Partager</button><button id="sav">💾 Enregistrer la partie</button><button id="lst">📂 Parties enregistrées</button><button id="trno">🌐 Tournoi en ligne</button><button id="trn">🏆 Tournoi local (1 téléphone)</button><button id="rl">Règles</button></div></div></div>
+<div style="display:flex;gap:8px;align-items:center"><button id="fl2" aria-label="Retourner le plateau">⟲</button><button id="snd" aria-label="Son et vibrations" aria-pressed="true">🔊</button><button id="inst" class="pri hid">Installer</button><div class="mnu" id="ex"><button id="mt" aria-label="Options" aria-haspopup="true" aria-expanded="false" aria-controls="mm">☰</button><div id="mm" class="hid" role="group" aria-label="Options"><button id="p2">2 joueurs</button><button id="v3b" aria-pressed="false">Vue 3D</button><button id="fl">⟲ Retourner</button><button id="tz" aria-pressed="false">A+ Grand</button><button id="am" aria-pressed="true">Auto-connexion : oui</button><button id="th">🎨 Thème : Bois</button><button id="pth">⚪ Pions : Classique</button><button id="sg">📤 Partager</button><button id="sav">💾 Enregistrer la partie</button><button id="lst">📂 Parties enregistrées</button><button id="trno">🌐 Tournoi en ligne</button><button id="trn">🏆 Tournoi local (1 téléphone)</button><button id="pgb">🏅 Progression</button><button id="rl">Règles</button></div></div></div>
 </header>
 <p id="ios" class="hid">Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
 <div class="pl" id="pt"><i class="pc mini b" id="ti"></i><b id="tn">Ordinateur</b><i class="led" aria-hidden="true"></i><span id="cb"></span></div>
@@ -185,6 +190,7 @@ html.fp #pt{grid-area:player2}html.fp #pb{grid-area:player1}
 <button class="lv" data-l="0" aria-pressed="false">Facile</button>
 <button class="lv" data-l="1" aria-pressed="true">Moyen</button>
 <button class="lv" data-l="2" aria-pressed="false">Fort</button>
+<button class="lv" data-l="3" aria-pressed="false">Maître</button>
 </div></div>
 <div class="tp" data-p="1" role="tabpanel"><div class="seg" role="group" aria-label="Couleur"><button class="cl" data-c="1" aria-pressed="true">Je joue les blancs</button><button class="cl" data-c="-1" aria-pressed="false">Je joue les noirs</button></div></div>
 <div class="tp bar" id="pa" data-p="2" role="tabpanel">
@@ -207,11 +213,40 @@ html.fp #pt{grid-area:player2}html.fp #pb{grid-area:player1}
 <div id="tr" class="hid" role="dialog" aria-modal="true" aria-label="Tournoi"><div><h2>🏆 Tournoi</h2><div id="trb"></div><button id="trx" class="pri">Fermer</button></div></div>
 <script>
 const N=10,D=[[1,1],[1,-1],[-1,1],[-1,-1]];
-let v3=false,flip=false,B,turn,hist,sel,moves,last,over,busy,noCap,msg,lvl=1,mode="ia",me=1,R=null,rm=null,g=null,n=0,code="",dis=false,tm=0,anim=false,TL=0,aid=0,hm=null,amb=null,kc=null,rec=false,pc=1,snd=true,pcnt=[0,0],wk=null,wid=0,ac=null,FV=true,sess=0,woke=false,wk2=null,NM="",HINT=false,conning=false,lob=null,lobTm=0,lobOn=false;
+let v3=false,flip=false,B,turn,hist,sel,moves,last,over,busy,noCap,msg,lvl=1,mode="ia",me=1,R=null,rm=null,g=null,n=0,code="",dis=false,tm=0,anim=false,TL=0,TT=new Map(),aid=0,hm=null,amb=null,kc=null,rec=false,pc=1,snd=true,pcnt=[0,0],wk=null,wid=0,ac=null,FV=true,sess=0,woke=false,wk2=null,NM="",HINT=false,conning=false,lob=null,lobTm=0,lobOn=false;
+const LV=["Facile","Moyen","Fort","Maître"],OPP=[800,1100,1400,1700];
+const ACH={win1:["Première victoire","gagner une partie contre l’ordinateur"],fort:["Dompteur","battre le niveau Fort"],maitre:["Maître battu","battre le niveau Maître"],rafle3:["Rafle","prendre 3 pions ou plus en un coup"],rafle5:["Grande rafle","prendre 5 pions ou plus en un coup"],dame:["Couronnée","obtenir une dame"],serie3:["En série","gagner 3 parties de suite"],elo1200:["Elo 1200","atteindre 1200 points"],elo1500:["Elo 1500","atteindre 1500 points"]};
+const DC=[["Gagner une partie niveau Moyen ou plus","win"],["Prendre 3 pions ou plus en un coup","rafle"],["Obtenir une dame","dame"],["Gagner avec 5 pions d’avance","avance"]];
+let PG={elo:1000,g:0,w:0,d:0,l:0,st:0,a:{},dc:"",ds:0,lt:""};
+try{Object.assign(PG,JSON.parse(localStorage.getItem("dames-prog")||"{}"));if(!PG.a||typeof PG.a!="object")PG.a={}}catch(e){}
+const svP=()=>{try{localStorage.setItem("dames-prog",JSON.stringify(PG))}catch(e){}};
+const dayS=o=>new Date(Date.now()-o*864e5).toISOString().slice(0,10),dcIx=()=>Math.floor(Date.now()/864e5)%DC.length;
+function unlock(id){if(PG.a[id])return;PG.a[id]=Date.now();svP();toast("🏅 Succès : "+ACH[id][0]+" — "+ACH[id][1])}
+function dcDone(t){if(PG.dc===dayS(0)||DC[dcIx()][1]!==t)return;PG.ds=PG.dc===dayS(1)?PG.ds+1:1;PG.dc=dayS(0);svP();toast("🎯 Défi du jour réussi !")}
+function mv(m){if(m.caps.length>=3){unlock("rafle3");dcDone("rafle")}if(m.caps.length>=5)unlock("rafle5");if(promoted(m)){unlock("dame");dcDone("dame")}}
+function prog(){
+  const w=/^Victoire/.test(msg),l=/^Défaite/.test(msg),r=w?1:l?0:.5,E=1/(1+Math.pow(10,(OPP[lvl]-PG.elo)/400)),K=PG.g<10?40:24,old=PG.elo;
+  PG.elo=Math.max(100,Math.round(PG.elo+K*(r-E)));PG.g++;
+  if(w){PG.w++;PG.st++}else{if(l)PG.l++;else PG.d++;PG.st=0}
+  const dl=PG.elo-old;PG.lt=" · Elo "+PG.elo+" ("+(dl>=0?"+":"")+dl+")";
+  if(w){unlock("win1");if(lvl>=2)unlock("fort");if(lvl>=3)unlock("maitre");if(PG.st>=3)unlock("serie3");if(lvl>=1)dcDone("win");if(pcnt[0]-pcnt[1]>=5)dcDone("avance")}
+  if(PG.elo>=1200)unlock("elo1200");if(PG.elo>=1500)unlock("elo1500");
+  svP();
+}
+function showPg(){
+  const o=document.createElement("div"),b=document.createElement("div"),h=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+  o.id="pgm";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Progression");
+  b.append(h("h2","🏅 Progression"),h("p","Elo "+PG.elo+" · "+PG.w+" victoires · "+PG.d+" nulles · "+PG.l+" défaites · série en cours : "+PG.st));
+  b.append(h("h3","Défi du jour"),h("p",(PG.dc===dayS(0)?"✅ ":"🎯 ")+DC[dcIx()][0]+(PG.ds&&(PG.dc===dayS(0)||PG.dc===dayS(1))?" · "+PG.ds+(PG.ds>1?" jours":" jour")+" d’affilée":"")));
+  b.append(h("h3","Succès ("+Object.keys(PG.a).length+"/"+Object.keys(ACH).length+")"));
+  for(const k in ACH){const p=h("p",(PG.a[k]?"🏅 ":"🔒 ")+ACH[k][0]+" : "+ACH[k][1]);if(!PG.a[k])p.style.opacity=.55;b.append(p)}
+  const x=h("button","Fermer"),d=()=>{document.removeEventListener("keydown",k,true);o.remove()},k=e=>{if(e.key=="Escape"){e.stopPropagation();d()}};
+  x.className="pri";x.onclick=d;o.onclick=e=>{if(e.target===o)d()};document.addEventListener("keydown",k,true);b.append(x);o.append(b);document.body.append(o);x.focus();
+}
 const wcb={},Q=["Bien joué !","Merci !","Revanche ?","Je réfléchis…"];
 try{snd=localStorage.getItem("dames-snd")!=="0";if(localStorage.getItem("dames-col")=="-1"){pc=-1;me=-1}}catch(e){}
 try{lobOn=localStorage.getItem("dames-auto")==="1"}catch(e){}
-try{const s=localStorage.getItem("dames-lvl");if(s!==null&&[0,1,2].includes(+s))lvl=+s}catch(e){}
+try{const s=localStorage.getItem("dames-lvl");if(s!==null&&[0,1,2,3].includes(+s))lvl=+s}catch(e){}
 const bd=document.getElementById("bd"),st=document.getElementById("st");
 const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
 const col=p=>p>0?1:-1;
@@ -311,24 +346,25 @@ function mm(b,cl,d,a,be,q){
   if((++cnt&255)==0&&Date.now()>TL)throw 0;
   const ms=gen(b,cl);
   if(!ms.length)return cl==1?-9999-d:9999+d;
-  if(d>1&&ms.length>1&&!ms[0].caps.length){const o=m=>(m.to[0]==(cl==1?0:N-1)?50:0)-Math.abs(m.to[0]-4.5)-Math.abs(m.to[1]-4.5);ms.sort((x,y)=>o(y)-o(x))}
   if(d<=0&&(!ms[0].caps.length||q>=4))return ev(b);
-  const nq=d<=0?q+1:q;
-  if(cl==1){
-    let v=-1e9;
-    for(const m of ms){v=Math.max(v,mm(apply(b,m),-1,d-1,a,be,nq));a=Math.max(a,v);if(a>=be)break}
-    return v;
+  const a0=a,b0=be;let key=null;
+  if(TT&&d>0){
+    key=b.map(r=>r.join("")).join("")+cl;const e=TT.get(key);
+    if(e&&e.d>=d){if(e.f==0)return e.v;if(e.f==1&&e.v>=be)return e.v;if(e.f==2&&e.v<=a)return e.v}
   }
-  let v=1e9;
-  for(const m of ms){v=Math.min(v,mm(apply(b,m),1,d-1,a,be,nq));be=Math.min(be,v);if(a>=be)break}
+  if(d>1&&ms.length>1&&!ms[0].caps.length){const o=m=>(m.to[0]==(cl==1?0:N-1)?50:0)-Math.abs(m.to[0]-4.5)-Math.abs(m.to[1]-4.5);ms.sort((x,y)=>o(y)-o(x))}
+  const nq=d<=0?q+1:q;let v;
+  if(cl==1){v=-1e9;for(const m of ms){v=Math.max(v,mm(apply(b,m),-1,d-1,a,be,nq));a=Math.max(a,v);if(a>=be)break}}
+  else{v=1e9;for(const m of ms){v=Math.min(v,mm(apply(b,m),1,d-1,a,be,nq));be=Math.min(be,v);if(a>=be)break}}
+  if(key){if(TT.size>3e5)TT.clear();TT.set(key,{d,v,f:v<=a0?2:v>=b0?1:0})}
   return v;
 }
 function search(B,c,lvl){
   const ms=gen(B,c);
   if(lvl==0||ms.length==1)return ms[Math.random()*ms.length|0];
-  TL=Date.now()+(lvl==1?250:800);cnt=0;
+  TL=Date.now()+[0,250,1000,3000][lvl];cnt=0;
   let bm=ms[0];
-  for(let d=1;d<=(lvl==1?3:12);d++){
+  for(let d=1;d<=[0,3,12,24][lvl];d++){
     let best=1e9,cur=null;
     try{
       for(const m of ms){
@@ -340,7 +376,7 @@ function search(B,c,lvl){
   }
   return bm;
 }
-function workerSrc(){return "let TL=0,cnt=0;const N=10,D=[[1,1],[1,-1],[-1,1],[-1,-1]];const inb="+inb+",col="+col+";\n"+[caps,simple,gen,apply,ev,mm,search].map(String).join("\n")+"\nonmessage=e=>{const d=e.data;postMessage({id:d.id,m:search(d.B,d.c,d.l)})}"}
+function workerSrc(){return "let TL=0,cnt=0,TT=new Map();const N=10,D=[[1,1],[1,-1],[-1,1],[-1,-1]];const inb="+inb+",col="+col+";\n"+[caps,simple,gen,apply,ev,mm,search].map(String).join("\n")+"\nonmessage=e=>{const d=e.data;postMessage({id:d.id,m:search(d.B,d.c,d.l)})}"}
 function mkW(){try{
   wk=new Worker(URL.createObjectURL(new Blob([workerSrc()],{type:"text/javascript"})));
   wk.onmessage=e=>{const f=wcb[e.data.id];delete wcb[e.data.id];if(f)f.f(e.data.m)};
@@ -367,7 +403,7 @@ function play(m){
   hist.push({B,turn,noCap,last});
   const king=Math.abs(B[m.from[0]][m.from[1]])==2;
   noCap=(king&&!m.caps.length)?noCap+1:0;
-  B=apply(B,m);turn=-turn;if(mode=="2p")me=turn;sel=null;amb=null;hm=null;last=m;
+  B=apply(B,m);turn=-turn;if(mode=="2p")me=turn;sel=null;amb=null;hm=null;last=m;if(mode=="ia"&&turn==-me)mv(m);
   n++;anim=true;legal();draw();
   if(mode=="on"){send();return}
   save();
@@ -380,6 +416,7 @@ function tn(f,t,d,ty,v){try{ac=ac||new(window.AudioContext||window.webkitAudioCo
 function seq(a,d,ty,v){if(!snd)return;d=d||.1;a.forEach((f,i)=>tn(f,i*d,d*1.6,ty,v))}
 function promoted(m){try{const pb=hist[hist.length-1].B;return Math.abs(pb[m.from[0]][m.from[1]])==1&&Math.abs(B[m.to[0]][m.to[1]])==2}catch(e){return false}}
 function feedback(m){const pr=promoted(m);
+  try{if(m.caps.length>1&&!matchMedia("(prefers-reduced-motion:reduce)").matches)bd.animate([{translate:"0 0"},{translate:"4px -3px"},{translate:"-4px 3px"},{translate:"2px 0"},{translate:"0 0"}],{duration:300})}catch(_){}
   if(snd){if(pr)seq([523,659,784,1046],.09);else if(m.caps.length)seq([330,200,120],.07,"square",.09);else{tn(190,0,.09,"sine",.22);tn(560,0,.03,"triangle",.07)}}
   try{if(snd&&navigator.vibrate)navigator.vibrate(pr?[20,30,20,30,40]:m.caps.length?[25,35,25]:12)}catch(e){}}
 function fx(m){try{
@@ -390,7 +427,7 @@ function pop(e){try{e.animate([{transform:"scale(1)"},{transform:"scale(1.4)"},{
 function say(t){$("sr").textContent=t}
 function showCnt(){$("cw").textContent=pcnt[0]+(pcnt[0]>1?" pions":" pion");$("cb").textContent=pcnt[1]+(pcnt[1]>1?" pions":" pion")}
 function stat(){let s={};try{s=JSON.parse(localStorage.getItem("dames-stats")||"{}")}catch(e){}const a=s[lvl]=s[lvl]||[0,0,0];if(/^Victoire/.test(msg))a[0]++;else if(/^Défaite/.test(msg))a[1]++;else a[2]++;try{localStorage.setItem("dames-stats",JSON.stringify(s))}catch(e){}}
-function bilan(){let s={};try{s=JSON.parse(localStorage.getItem("dames-stats")||"{}")}catch(e){}const a=s[lvl]||[0,0,0],p=(v,w)=>v+" "+w+(v>1?"s":"");return"Niveau "+["Facile","Moyen","Fort"][lvl]+" : "+p(a[0],"victoire")+" · "+p(a[2],"nulle")+" · "+p(a[1],"défaite")}
+function bilan(){let s={};try{s=JSON.parse(localStorage.getItem("dames-stats")||"{}")}catch(e){}const a=s[lvl]||[0,0,0],p=(v,w)=>v+" "+w+(v>1?"s":"");return"Niveau "+LV[lvl]+" : "+p(a[0],"victoire")+" · "+p(a[2],"nulle")+" · "+p(a[1],"défaite")}
 function toast(t){const e=$("tt");e.textContent=t;hide("tt",false);clearTimeout(e.t);e.t=setTimeout(()=>hide("tt",true),4000)}
 function draw(){
   const mv=new Set(moves.map(m=>m.from+"")),must=moves.length&&moves[0].caps.length>0;
@@ -422,6 +459,7 @@ function draw(){
   }
   bd.innerHTML=h;
   if(anim&&last)feedback(last);
+  if(anim&&last&&v3&&!matchMedia("(prefers-reduced-motion:reduce)").matches)fx(last);
   if(anim&&last&&!v3&&!noAn&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
     const lm0=fx(last),prm=promoted(last),t=sq(last.to),e=t&&t.firstElementChild,pts=[last.from,...(last.path||[])].map(sq);
     for(const c of last.caps||[]){const q=sq(c);if(q)q.insertAdjacentHTML("beforeend",`<span class="pc ${turn>0?"w":"b"} ghost"></span>`)}
@@ -438,12 +476,12 @@ function draw(){
   pcnt=[nw,nb];showCnt();
   $("bi").className="pc mini "+(pm==1?"w":"b");
   $("ti").className="pc mini "+(pm==1?"b":"w");
-  $("tn").textContent=mode=="on"?"Adversaire":mode=="2p"?"Noirs":"Ordinateur";$("bn").textContent=mode=="2p"?"Blancs":"Vous";
+  $("tn").textContent=mode=="on"?"Adversaire":mode=="2p"?"Noirs":"Ordinateur · "+LV[lvl];$("bn").textContent=mode=="2p"?"Blancs":"Vous"+(mode=="ia"?" · Elo "+PG.elo:"");
   $("pb").classList.toggle("on",!over&&(mode=="2p"?turn==1:turn==me));
   $("pt").classList.toggle("on",!over&&(mode=="2p"?turn==-1:turn!=me));
   if(!over)hide("end",true);
-  if(over&&!rec&&mode=="ia"){rec=true;stat()}
-  if(over&&!dis){$("em").textContent=msg;$("bl").textContent=mode=="ia"?bilan():"";hide("er",$("n").classList.contains("hid"));hide("end",false);($("er").offsetParent?$("er"):$("ec")).focus()}
+  if(over&&!rec&&mode=="ia"){rec=true;stat();prog()}
+  if(over&&!dis){$("em").textContent=msg;$("bl").textContent=mode=="ia"?bilan()+PG.lt:"";hide("er",$("n").classList.contains("hid"));hide("end",false);($("er").offsetParent?$("er"):$("ec")).focus()}
   tabs();netStatus();extra();
 }
 function act(r,c){
@@ -691,7 +729,7 @@ $("p2").onclick=()=>mode=="2p"?toIa():to2p();
 let v=false;try{v=localStorage.getItem("dames-3d")=="1"}catch(e){}ap(v);
 b.onclick=()=>{ap(!v3);try{localStorage.setItem("dames-3d",v3?"1":"0")}catch(e){}}})();
 $("fl").onclick=()=>{flip=!flip;draw()};
-$("rl").onclick=()=>hide("rules",false);
+$("pgb").onclick=showPg;$("rl").onclick=()=>hide("rules",false);
 $("rc").onclick=()=>hide("rules",true);
 (()=>{const z=$("tz"),ap=v=>{document.documentElement.classList.toggle("big",v);z.setAttribute("aria-pressed",v);z.textContent=v?"A− Normal":"A+ Grand"};
 let v=false;try{v=localStorage.getItem("dames-big")=="1"}catch(e){}ap(v);
@@ -986,7 +1024,7 @@ function lstS(){
     const row=document.createElement("div");row.className="svr";
     const f=g.B.flat(),n=f.filter(v=>v&&col(v)==g.me).length,m=f.filter(v=>v&&col(v)!=g.me).length;
     const sp=document.createElement("span");
-    sp.textContent=new Date(g.t).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+" · "+["Facile","Moyen","Fort"][g.lvl]+" · "+n+" contre "+m;
+    sp.textContent=new Date(g.t).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+" · "+LV[g.lvl]+" · "+n+" contre "+m;
     const b1=document.createElement("button");b1.textContent="Reprendre";b1.className="pri";b1.onclick=()=>resS(i);
     const b2=document.createElement("button");b2.textContent="✕";b2.setAttribute("aria-label","Supprimer");b2.onclick=()=>{const x=rdS();x.splice(i,1);wrS(x);lstS()};
     row.append(sp,b1,b2);box.append(row);
@@ -996,7 +1034,7 @@ function resS(i){
   const g=rdS()[i];if(!g||!okBoard(g.B))return;
   if(mode!="ia")toIa();
   try{localStorage.setItem("dames-game",JSON.stringify(g))}catch(e){return}
-  lvl=[0,1,2].includes(g.lvl)?g.lvl:1;try{localStorage.setItem("dames-lvl",lvl)}catch(e){}
+  lvl=[0,1,2,3].includes(g.lvl)?g.lvl:1;try{localStorage.setItem("dames-lvl",lvl)}catch(e){}
   document.querySelectorAll(".lv").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l==lvl));
   document.querySelectorAll(".cl").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c==g.me));
   hide("sv",true);hide("end",true);dis=false;rec=false;
